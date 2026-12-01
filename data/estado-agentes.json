@@ -1,7 +1,7 @@
 {
-  "ultimaCorrida": "2026-11-26T15:27:00-06:00",
+  "ultimaCorrida": "2026-11-30T20:02:00-06:00",
   "revisado": {
-    "rankings": "2026-11-23",
+    "rankings": "2026-11-30",
     "perfil:uxue-guereca": "2026-11-09",
     "perfil:samantha-bricio": "2026-11-09",
     "perfil:sofia-maldonado": "2026-11-09",
@@ -18,10 +18,10 @@
     "perfil:aitana-tanguma": "2026-11-23",
     "perfil:paola-rivera": "2026-11-23",
     "perfil:paulett-munoz": "2026-11-23",
-    "perfil:aime-topete": "2026-11-06",
-    "perfil:karina-flores": "2026-11-06",
-    "perfil:melanie-parra": "2026-11-06",
-    "perfil:ximena-solar": "2026-11-06"
+    "perfil:aime-topete": "2026-11-30",
+    "perfil:karina-flores": "2026-11-30",
+    "perfil:melanie-parra": "2026-11-30",
+    "perfil:ximena-solar": "2026-11-30"
   },
   "pendientes": [],
   "propuestas": [
@@ -101,11 +101,53 @@
       "texto": "Paola Rivera: sale \"Bronce en los Juegos Panamericanos Santiago 2023\" (2023) y entra \"Mejor servicio de la LNSV temporada 2025/2026\" (2026)",
       "fuente": "https://rpp.pe/voley/mas-voley/liga-peruana-de-voley-paola-rivera-renovo-por-una-temporada-con-san-martin-noticia-1696725",
       "fecha": "2026-11-23"
+    },
+    {
+      "clave": "perfil:aime-topete:estaturaCm:179",
+      "seccion": "Perfiles",
+      "texto": "Aime Topete: estaturaCm 179",
+      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
+      "fecha": "2026-11-30"
+    },
+    {
+      "clave": "perfil:aime-topete:posicion:\"Atacante\"",
+      "seccion": "Perfiles",
+      "texto": "Aime Topete: posicion Atacante",
+      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
+      "fecha": "2026-11-30"
+    },
+    {
+      "clave": "perfil:aime-topete:club:vandoeuvre nancy volley ball|2026-27",
+      "seccion": "Perfiles",
+      "texto": "Aime Topete: club Vandœuvre Nancy Volley-Ball (2026-27)",
+      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
+      "fecha": "2026-11-30"
+    },
+    {
+      "clave": "perfil:aime-topete:club:vandoeuvre nancy volley ball|2024-25",
+      "seccion": "Perfiles",
+      "texto": "Aime Topete: club Vandœuvre Nancy Volley-Ball (2024-25)",
+      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
+      "fecha": "2026-11-30"
+    },
+    {
+      "clave": "perfil:aime-topete:destacado:finalista de la supercopa de francia",
+      "seccion": "Perfiles",
+      "texto": "Aime Topete: Finalista de la Supercopa de Francia",
+      "fuente": "https://www.gettyimages.ca/detail/news-photo/aim%C3%A9-topete-of-vandoeuvre-nancy-vb-during-the-super-coupe-news-photo/2304271112",
+      "fecha": "2026-11-30"
+    },
+    {
+      "clave": "perfil:karina-flores:destacado:medallista de bronce en juegos panamericanos santiago 2023",
+      "seccion": "Perfiles",
+      "texto": "Karina Flores: sale \"Mejor bloqueadora del Final Four NORCECA 2022\" (2022) y entra \"Medallista de bronce en Juegos Panamericanos Santiago 2023\" (2023)",
+      "fuente": "https://gradanorte.mx/argentina-ung-llega-a-la-liga-de-voleibol-de-italia-la-sonorense-podria-debutar-el-domingo",
+      "fecha": "2026-11-30"
     }
   ],
   "rechazos": [],
   "tavily": {
     "mes": "2026-11",
-    "creditos": 532
+    "creditos": 585
   }
 }
