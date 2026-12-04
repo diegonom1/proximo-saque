@@ -1,26 +1,6 @@
 {
-  "actualizado": "2026-11-30T20:02:00-06:00",
+  "actualizado": "2026-12-04T01:52:00-06:00",
   "partidos": [
-    {
-      "id": "club-beijing-2026-12-02",
-      "tipo": "club",
-      "clubId": "beijing",
-      "torneoId": null,
-      "ligaId": "superliga-cn",
-      "inicio": "2026-12-02T19:00:00+08:00",
-      "zonaSede": "Asia/Shanghai",
-      "horaConfirmada": true,
-      "local": "天津渤海银行",
-      "visitante": "Beijing Arctic Ocean",
-      "nuestro": "visita",
-      "competencia": "中国女子排球超级联赛 · 常规赛",
-      "sede": "天津",
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://tiyu.baidu.com/al/match?match=%E5%A5%B3%E6%8E%92%E8%81%94%E8%B5%9B&tab=%E8%B5%9B%E7%A8%8B",
-      "confianza": "alta",
-      "origen": "ia"
-    },
     {
       "id": "club-sesi-bauru-2026-12-04",
       "tipo": "club",
@@ -73,8 +53,8 @@
       "local": "Beijing Arctic Ocean",
       "visitante": "福建安溪铁观音",
       "nuestro": "local",
-      "competencia": "中国女子排球超级联赛 · 常规赛",
-      "sede": "北京",
+      "competencia": "Superliga china (CVL) · 常规赛",
+      "sede": "Pekín",
       "convocadas": null,
       "transmision": [],
       "fuente": "https://tiyu.baidu.com/al/match?match=%E5%A5%B3%E6%8E%92%E8%81%94%E8%B5%9B&tab=%E8%B5%9B%E7%A8%8B",
@@ -113,7 +93,7 @@
       "local": "Avarca de Menorca",
       "visitante": "Arenal Emevé",
       "nuestro": "local",
-      "competencia": "Superliga Femenina 2026/27 · Jornada 10",
+      "competencia": "Superliga Femenina · Jornada 10",
       "sede": "Ciutadella",
       "convocadas": null,
       "transmision": [],
@@ -153,8 +133,8 @@
       "local": "Laica Cioccolato Uyba",
       "visitante": "Cbf Balducci Hr Macerata",
       "nuestro": "local",
-      "competencia": "Serie A1 femminile · 12ª Giornata - Andata",
-      "sede": "E-Work Biella Forum, Biella",
+      "competencia": "LVF A1 Fineco · 12a Giornata - Andata",
+      "sede": "E-Work Biella Forum - Biella",
       "convocadas": null,
       "transmision": [],
       "fuente": "https://www.legavolleyfemminile.it/club/uyba-busto-arsizio/710946/calendario",
@@ -173,12 +153,12 @@
       "local": "Universidad San Martín de Porres",
       "visitante": "Estudiantil Rebaza Acosta",
       "nuestro": "local",
-      "competencia": "Liga Peruana de Vóley · Fase regular",
+      "competencia": "Liga Peruana de Vóley · Segunda etapa",
       "sede": "Polideportivo Luisa Estela Fuentes Quijandría",
       "convocadas": null,
       "transmision": [],
-      "fuente": "https://fpv.org.pe/temporada-26-27/",
-      "confianza": "alta",
+      "fuente": "https://fpv.org.pe/liga-peruana-de-voley-betsson-25-26",
+      "confianza": "media",
       "origen": "ia"
     },
     {
@@ -529,9 +509,9 @@
       "revisado": "2026-11-30"
     },
     "usmp": {
-      "texto": "La temporada 2026-2027 de la Liga Peruana de Vóley Betsson inició el 17 de octubre de 2026.",
-      "fuente": "https://fpv.org.pe/temporada-26-27/",
-      "revisado": "2026-11-30"
+      "texto": "La temporada 2026/2027 se encuentra en fase de desarrollo (segunda etapa - decagonal por el título).",
+      "fuente": "https://fpv.org.pe/liga-peruana-de-voley-betsson-25-26",
+      "revisado": "2026-12-04"
     },
     "beijing": {
       "texto": "Temporada 2026-2027 en curso; inició el 7 de noviembre de 2026 y finalizará el 25 de marzo de 2027.",
@@ -549,9 +529,9 @@
       "revisado": "2026-11-23"
     },
     "guerreras-puebla": {
-      "texto": "La temporada actual de la Liga de Voleibol Profesional de México (LVP MX) en su rama femenil no tiene partidos programados para el periodo solicitado (2026-11-30 al 2027-01-14); la edición 2026 concluyó en abril y la siguiente temporada iniciará con la jornada inaugural el 17 de enero de 2027.",
+      "texto": "La temporada 2025/26 de la Liga de Voleibol Profesional de México concluyó en abril de 2026. El equipo se encuentra actualmente en periodo de preparación para la temporada 2027.",
       "fuente": "https://www.playbook.la/articulo/la-liga-de-voleibol-profesional-de-mexico-suma-su-rama-varonil",
-      "revisado": "2026-11-30"
+      "revisado": "2026-12-04"
     },
     "avarca-de-menorca": {
       "texto": "La temporada 2026/27 de la Superliga Femenina está en curso y Avarca de Menorca participa en ella.",
@@ -562,6 +542,11 @@
       "texto": "La temporada 2026/27 de la Superliga Femenina está en curso; la fase de clasificación del 1º turno se disputa del 17 de octubre al 22 de diciembre de 2026.",
       "fuente": "https://www.otempo.com.br/sports/volei/mackenzie",
       "revisado": "2026-11-23"
+    },
+    "tijuca-tenis-clube": {
+      "texto": "La temporada de Superliga B 2026/27 está en curso, pero el club no tiene partidos programados dentro del rango solicitado (del 4 al 8 de diciembre de 2026).",
+      "fuente": "https://women.volleybox.net/pt/tijuca-tenis-clube-t4540/matches",
+      "revisado": "2026-12-04"
     }
   }
 }
