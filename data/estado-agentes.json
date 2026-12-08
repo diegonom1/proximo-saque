@@ -1,11 +1,11 @@
 {
-  "ultimaCorrida": "2026-12-04T01:52:00-06:00",
+  "ultimaCorrida": "2026-12-07T19:59:00-06:00",
   "revisado": {
-    "rankings": "2026-11-30",
-    "perfil:uxue-guereca": "2026-11-09",
-    "perfil:samantha-bricio": "2026-11-09",
-    "perfil:sofia-maldonado": "2026-11-09",
-    "perfil:grecia-castro": "2026-11-09",
+    "rankings": "2026-12-07",
+    "perfil:uxue-guereca": "2026-12-07",
+    "perfil:samantha-bricio": "2026-12-07",
+    "perfil:sofia-maldonado": "2026-12-07",
+    "perfil:grecia-castro": "2026-12-07",
     "dondever:proximo-torneo": "2026-11-05",
     "dondever:serie-a1-it": "2026-11-05",
     "perfil:argentina-ung": "2026-11-16",
@@ -26,128 +26,51 @@
   "pendientes": [],
   "propuestas": [
     {
-      "clave": "perfil:argentina-ung:destacado:medalla de plata mexico summer successes 2026",
+      "clave": "perfil:uxue-guereca:destacado:best outside hitter polish tauron liga",
       "seccion": "Perfiles",
-      "texto": "Argentina Ung: sale \"MVP y mejor acomodadora del Final Four NORCECA 2022\" (2022) y entra \"Medalla de Plata, Mexico, Summer Successes (2026)\" (2026)",
-      "fuente": "https://www.lovb.com/news/summer-successes-fuel-2026-27-lovb-preseason",
-      "fecha": "2026-11-16"
+      "texto": "Uxue Guereca: sale \"Mejor atacante y mejor anotadora del Final Four NORCECA 2024\" (2024) y entra \"Best Outside Hitter, Polish Tauron Liga\" (2026)",
+      "fuente": "https://www.palmbeachpost.com/story/sports/college/volleyball/2026/07/17/lovb-miami-new-roster-pro-volleyball-season/90926663007",
+      "fecha": "2026-12-07"
     },
     {
-      "clave": "perfil:marian-ovalle:club:university of texas el paso|2024-25",
+      "clave": "perfil:samantha-bricio:estaturaCm:188",
       "seccion": "Perfiles",
-      "texto": "Marian Ovalle: club University of Texas, El Paso (2024-25)",
-      "fuente": "https://women.volleybox.net/texas-at-el-paso-univ-t5282",
-      "fecha": "2026-11-16"
+      "texto": "Samantha Bricio: estaturaCm 188",
+      "fuente": "https://paralelo19.tv/deportes/2026/10/05/samantha-bricio-regresa-superliga-china-beijing-arctic-ocean",
+      "fecha": "2026-12-07"
     },
     {
-      "clave": "perfil:arleth-marquez:destacado:participacion en los juegos centroamericanos y del caribe santo domingo 2026",
+      "clave": "perfil:samantha-bricio:club:fenerbahce|2021-22",
       "seccion": "Perfiles",
-      "texto": "Arleth Márquez: Participación en los Juegos Centroamericanos y del Caribe Santo Domingo 2026",
-      "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf",
-      "fecha": "2026-11-16"
+      "texto": "Samantha Bricio: club Fenerbahçe (2021-22)",
+      "fuente": "https://www.e-consulta.com/deportes/samantha-bricio-vuelve-a-china",
+      "fecha": "2026-12-07"
     },
     {
-      "clave": "perfil:jocelyn-urias:destacado:mejor central de la liga mexicana",
+      "clave": "perfil:samantha-bricio:destacado:honda sports award for volleyball",
       "seccion": "Perfiles",
-      "texto": "Jocelyn Urías: sale \"Segunda mejor bloqueadora del Final Four NORCECA 2022\" (2022) y entra \"Mejor central de la liga mexicana\" (2026)",
-      "fuente": "https://revistamarta.com/2026/06/17/batavo-mackenzie-anuncia-elenco-para-a-temporada-2026-27-com-novidades",
-      "fecha": "2026-11-16"
+      "texto": "Samantha Bricio: sale \"Jugadora del Año de la NCAA con USC\" (2015) y entra \"Honda Sports Award for volleyball\" (2016)",
+      "fuente": "https://women.volleybox.net/ace-serves-by-samantha-bricio-in-womens-volleyball-world-championship-2018-m25011",
+      "fecha": "2026-12-07"
     },
     {
-      "clave": "perfil:joseline-landeros:estaturaCm:170",
+      "clave": "perfil:grecia-castro:club:avarca de menorca|2025-26",
       "seccion": "Perfiles",
-      "texto": "Joseline Landeros: estaturaCm 170",
-      "fuente": "https://women.volleybox.net/joseline-landeros-p13898",
-      "fecha": "2026-11-23"
+      "texto": "Grecia Castro: club Avarca de Menorca (2025-26)",
+      "fuente": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca",
+      "fecha": "2026-12-07"
     },
     {
-      "clave": "club:joseline-landeros:tijuca tenis clube",
-      "seccion": "Cambios de club",
-      "texto": "Joseline Landeros: sin club → Tijuca Tênis Clube",
-      "fuente": "https://women.volleybox.net/joseline-landeros-p13898",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:joseline-landeros:club:tijuca tenis clube|2026-27",
+      "clave": "perfil:grecia-castro:destacado:mvp de la liga espanola",
       "seccion": "Perfiles",
-      "texto": "Joseline Landeros: club Tijuca Tênis Clube (2026-27)",
-      "fuente": "https://women.volleybox.net/joseline-landeros-p13898",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:joseline-landeros:club:absheron|2025-26",
-      "seccion": "Perfiles",
-      "texto": "Joseline Landeros: club Absheron (2025-26)",
-      "fuente": "https://women.volleybox.net/es/transfers/2025-26/ALL/377",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:aitana-tanguma:origen:{\"ciudad\":\"Monterrey\",\"estado\":\"Nuevo León\",\"pais\":\"México\"}",
-      "seccion": "Perfiles",
-      "texto": "Aitana Tanguma: origen {\"ciudad\":\"Monterrey\",\"estado\":\"Nuevo León\",\"pais\":\"México\"}",
-      "fuente": "https://women.volleybox.net/es/aitana-rettke-tanguma-p184416",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:paola-rivera:estaturaCm:177",
-      "seccion": "Perfiles",
-      "texto": "Paola Rivera: estaturaCm 177",
-      "fuente": "https://women.volleybox.net/es/karen-rivera-p39756/awards",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:paola-rivera:destacado:mejor servicio de la lnsv temporada 2025 2026",
-      "seccion": "Perfiles",
-      "texto": "Paola Rivera: sale \"Bronce en los Juegos Panamericanos Santiago 2023\" (2023) y entra \"Mejor servicio de la LNSV temporada 2025/2026\" (2026)",
-      "fuente": "https://rpp.pe/voley/mas-voley/liga-peruana-de-voley-paola-rivera-renovo-por-una-temporada-con-san-martin-noticia-1696725",
-      "fecha": "2026-11-23"
-    },
-    {
-      "clave": "perfil:aime-topete:estaturaCm:179",
-      "seccion": "Perfiles",
-      "texto": "Aime Topete: estaturaCm 179",
-      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
-      "fecha": "2026-11-30"
-    },
-    {
-      "clave": "perfil:aime-topete:posicion:\"Atacante\"",
-      "seccion": "Perfiles",
-      "texto": "Aime Topete: posicion Atacante",
-      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
-      "fecha": "2026-11-30"
-    },
-    {
-      "clave": "perfil:aime-topete:club:vandoeuvre nancy volley ball|2026-27",
-      "seccion": "Perfiles",
-      "texto": "Aime Topete: club Vandœuvre Nancy Volley-Ball (2026-27)",
-      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
-      "fecha": "2026-11-30"
-    },
-    {
-      "clave": "perfil:aime-topete:club:vandoeuvre nancy volley ball|2024-25",
-      "seccion": "Perfiles",
-      "texto": "Aime Topete: club Vandœuvre Nancy Volley-Ball (2024-25)",
-      "fuente": "https://women.volleybox.net/vanduvre-nancy-volley-ball-t2630",
-      "fecha": "2026-11-30"
-    },
-    {
-      "clave": "perfil:aime-topete:destacado:finalista de la supercopa de francia",
-      "seccion": "Perfiles",
-      "texto": "Aime Topete: Finalista de la Supercopa de Francia",
-      "fuente": "https://www.gettyimages.ca/detail/news-photo/aim%C3%A9-topete-of-vandoeuvre-nancy-vb-during-the-super-coupe-news-photo/2304271112",
-      "fecha": "2026-11-30"
-    },
-    {
-      "clave": "perfil:karina-flores:destacado:medallista de bronce en juegos panamericanos santiago 2023",
-      "seccion": "Perfiles",
-      "texto": "Karina Flores: sale \"Mejor bloqueadora del Final Four NORCECA 2022\" (2022) y entra \"Medallista de bronce en Juegos Panamericanos Santiago 2023\" (2023)",
-      "fuente": "https://gradanorte.mx/argentina-ung-llega-a-la-liga-de-voleibol-de-italia-la-sonorense-podria-debutar-el-domingo",
-      "fecha": "2026-11-30"
+      "texto": "Grecia Castro: sale \"Medallista de bronce en los XIX Juegos Panamericanos\" (2023) y entra \"MVP de la Liga Española\" (2026)",
+      "fuente": "https://gritaradio.com/grecia-castro-nombrada-mvp-de-la-liga-espanola",
+      "fecha": "2026-12-07"
     }
   ],
   "rechazos": [],
   "tavily": {
     "mes": "2026-12",
-    "creditos": 78
+    "creditos": 134
   }
 }
