@@ -1,66 +1,6 @@
 {
-  "actualizado": "2026-12-07T19:59:00-06:00",
+  "actualizado": "2026-12-10T23:49:00-06:00",
   "partidos": [
-    {
-      "id": "club-ok-formis-2026-12-08",
-      "tipo": "club",
-      "clubId": "ok-formis",
-      "torneoId": null,
-      "ligaId": "superliga-si",
-      "inicio": "2026-12-08T20:00:00+01:00",
-      "zonaSede": "Europe/Ljubljana",
-      "horaConfirmada": true,
-      "local": "Formis",
-      "visitante": "Visit Braslovče",
-      "nuestro": "local",
-      "competencia": "Sportklub Superliga ženske · 8. krog",
-      "sede": "VŠD Hoče",
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://ozs-web.dataproject.com/CompetitionMatches.aspx?ID=146&PID=219",
-      "confianza": "alta",
-      "origen": "ia"
-    },
-    {
-      "id": "club-beijing-2026-12-09",
-      "tipo": "club",
-      "clubId": "beijing",
-      "torneoId": null,
-      "ligaId": "superliga-cn",
-      "inicio": "2026-12-09T20:00:00+08:00",
-      "zonaSede": "Asia/Shanghai",
-      "horaConfirmada": true,
-      "local": "河南双汇",
-      "visitante": "Beijing Arctic Ocean",
-      "nuestro": "visita",
-      "competencia": "Chinese Women's Volleyball Super League · Regular Season",
-      "sede": null,
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://tiyu.baidu.com/al/match?match=%E5%A5%B3%E6%8E%92%E8%81%94%E8%B5%9B&tab=%E8%B5%9B%E7%A8%8B",
-      "confianza": "alta",
-      "origen": "ia"
-    },
-    {
-      "id": "club-uyba-2026-12-09",
-      "tipo": "club",
-      "clubId": "uyba",
-      "torneoId": null,
-      "ligaId": "serie-a1-it",
-      "inicio": "2026-12-09T20:30:00+01:00",
-      "zonaSede": "Europe/Rome",
-      "horaConfirmada": true,
-      "local": "UYBA Volley Busto Arsizio",
-      "visitante": "Granda Volley Cuneo",
-      "nuestro": "local",
-      "competencia": "Serie A1 femminile · Regular Season",
-      "sede": "Busto Arsizio",
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://women.volleybox.net/it/uyba-volley-busto-arsizio-t2048",
-      "confianza": "media",
-      "origen": "ia"
-    },
     {
       "id": "club-beijing-2026-12-12",
       "tipo": "club",
@@ -73,11 +13,11 @@
       "local": "Beijing Arctic Ocean",
       "visitante": "浙江西塘姚庄",
       "nuestro": "local",
-      "competencia": "Chinese Women's Volleyball Super League · Regular Season",
-      "sede": "Beijing Glory Stadium",
+      "competencia": "中国女子排球超级联赛",
+      "sede": "北京",
       "convocadas": null,
       "transmision": [],
-      "fuente": "https://tiyu.baidu.com/al/match?match=%E5%A5%B3%E6%8E%92%E8%81%94%E8%B5%9B&tab=%E8%B5%9B%E7%A8%8B",
+      "fuente": "https://www.sohu.com/a/1111482134_121106842",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -113,7 +53,7 @@
       "local": "OD Krim-Zav.Triglav",
       "visitante": "Formis",
       "nuestro": "visita",
-      "competencia": "Sportklub Superliga ženske · 9. krog",
+      "competencia": "Sportkluba Superliga ženske · 9. krog",
       "sede": "OŠ V.Vodnik, Ljubljana",
       "convocadas": null,
       "transmision": [],
@@ -150,15 +90,15 @@
       "inicio": "2026-12-13T17:00:00+01:00",
       "zonaSede": "Europe/Rome",
       "horaConfirmada": true,
-      "local": "UYBA Volley Busto Arsizio",
-      "visitante": "Igor Gorgonzola Novara",
-      "nuestro": "local",
-      "competencia": "Serie A1 femminile · Regular Season",
-      "sede": "Busto Arsizio",
+      "local": "Igor Gorgonzola Novara",
+      "visitante": "Laica Cioccolato Uyba",
+      "nuestro": "visita",
+      "competencia": "Serie A1 femminile · 1a Giornata - Ritorno",
+      "sede": "Novara",
       "convocadas": null,
       "transmision": [],
-      "fuente": "https://women.volleybox.net/it/uyba-volley-busto-arsizio-t2048",
-      "confianza": "media",
+      "fuente": "https://www.legavolleyfemminile.it/club/eurotek-laica-uyba/710910/risultati",
+      "confianza": "alta",
       "origen": "ia"
     },
     {
@@ -504,9 +444,9 @@
       "revisado": "2026-11-30"
     },
     "tigres-uanl": {
-      "texto": "La Conferencia Nacional de Voleibol 2026/27 se encuentra en desarrollo según Volleybox, pero no se ha publicado un calendario de partidos específico para el equipo femenil de Tigres UANL en las fuentes consultadas.",
-      "fuente": "https://women.volleybox.net/tigres-uanl-t6380",
-      "revisado": "2026-12-07"
+      "texto": "La información disponible en Volleybox sobre la 'Conferencia nacional de voleibol 2026/27' muestra únicamente registros de partidos ya disputados, sin programaciones futuras para las fechas solicitadas.",
+      "fuente": "https://volleybox.net/it/tigres-uanl-t2386/matches",
+      "revisado": "2026-12-10"
     },
     "guerreras-puebla": {
       "texto": "La temporada 2026/27 de la LVP Mx femenil inicia el 17 de enero de 2027.",
@@ -519,14 +459,14 @@
       "revisado": "2026-11-23"
     },
     "mackenzie": {
-      "texto": "La temporada 2026/27 de la Superliga Femenina está en curso; la fase de clasificación del 1º turno se disputa del 17 de octubre al 22 de diciembre de 2026.",
-      "fuente": "https://www.otempo.com.br/sports/volei/mackenzie",
-      "revisado": "2026-11-23"
+      "texto": "La temporada de la Superliga Feminina 2026/27 está en curso; el Batavo Mackenzie ya completó su participación correspondiente a la jornada 9 antes del rango de fechas solicitado.",
+      "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
+      "revisado": "2026-12-10"
     },
     "tijuca-tenis-clube": {
-      "texto": "La Superliga Brasileira B 2026/27 se encuentra en fase de temporada regular, pero no se han publicado fechas u horas confirmadas para los encuentros del Tijuca Tênis Clube en los sitios oficiales consultados.",
+      "texto": "No hay partidos oficiales programados para el club en el rango de fechas solicitado (2026-12-10 al 2026-12-14) según el calendario de la Superliga B 2026/27.",
       "fuente": "https://women.volleybox.net/tijuca-tenis-clube-t4540/matches",
-      "revisado": "2026-12-07"
+      "revisado": "2026-12-10"
     }
   }
 }
