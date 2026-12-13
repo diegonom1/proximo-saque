@@ -70,9 +70,9 @@
         "fuente": "https://norceca.info/wp-content/uploads/2026/02/SUMMARY-OF-STATS-2026-NORCECA-WOMEN-FINAL-FOUR-2.pdf"
       },
       {
-        "texto": "Mejor atacante y mejor anotadora del Final Four NORCECA 2024",
-        "anio": 2024,
-        "fuente": "https://norceca.info/?p=14671"
+        "texto": "Best Outside Hitter, Polish Tauron Liga",
+        "anio": 2026,
+        "fuente": "https://www.palmbeachpost.com/story/sports/college/volleyball/2026/07/17/lovb-miami-new-roster-pro-volleyball-season/90926663007"
       },
       {
         "texto": "Campeonato Mundial 2025 con México",
@@ -101,7 +101,7 @@
       "origen": "https://www.lovb.com/teams/lovb-miami-volleyball/athletes/uxue-guereca",
       "clubId": "https://www.lovb.com/teams/lovb-miami-volleyball/athletes/uxue-guereca"
     },
-    "revisado": "2026-11-09"
+    "revisado": "2026-12-07"
   },
   {
     "slug": "samantha-bricio",
@@ -117,7 +117,7 @@
       "estado": "Jalisco",
       "pais": "México"
     },
-    "estaturaCm": 185,
+    "estaturaCm": 188,
     "clubId": "beijing",
     "historialClubes": [
       {
@@ -173,6 +173,12 @@
         "pais": "Rusia",
         "temporada": "2020-21",
         "fuente": "https://women.volleybox.net/samantha-bricio-p5050"
+      },
+      {
+        "club": "Fenerbahçe",
+        "pais": "Turquía",
+        "temporada": "2021-22",
+        "fuente": "https://www.e-consulta.com/deportes/samantha-bricio-vuelve-a-china"
       }
     ],
     "redes": [],
@@ -203,9 +209,9 @@
         "fuente": "https://norceca.net/Mexican%20rising%20star%20Bricio%20joins%20Dinamo%20Kazan.htm"
       },
       {
-        "texto": "Jugadora del Año de la NCAA con USC",
-        "anio": 2015,
-        "fuente": "https://www.viveusa.mx/educacion/la-mexicana-que-fue-nombrada-la-mejor-voleibolista-de-eu/"
+        "texto": "Honda Sports Award for volleyball",
+        "anio": 2016,
+        "fuente": "https://women.volleybox.net/ace-serves-by-samantha-bricio-in-womens-volleyball-world-championship-2018-m25011"
       }
     ],
     "fotos": {
@@ -226,10 +232,10 @@
       "nombreCompleto": "https://women.volleybox.net/samantha-bricio-p5050",
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/123944",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/123944",
-      "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/123944",
+      "estaturaCm": "https://paralelo19.tv/deportes/2026/10/05/samantha-bricio-regresa-superliga-china-beijing-arctic-ocean",
       "origen": "https://www.excelsior.com.mx/adrenalina/samantha-bricio-jugara-en-rusia/1380219"
     },
-    "revisado": "2026-11-09"
+    "revisado": "2026-12-07"
   },
   {
     "slug": "sofia-maldonado",
@@ -416,14 +422,20 @@
         "pais": "Brasil",
         "temporada": "2022-23",
         "fuente": "https://women.volleybox.net/grecia-castro-p23459"
+      },
+      {
+        "club": "Avarca de Menorca",
+        "pais": "España",
+        "temporada": "2025-26",
+        "fuente": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca"
       }
     ],
     "redes": [],
     "destacados": [
       {
-        "texto": "Medallista de bronce en los XIX Juegos Panamericanos",
-        "anio": 2023,
-        "fuente": "https://guasave.gob.mx/s/noticias/grecia-castro-tiene-el-saque-listo-para-crecer-en-italia-suena-con-ser-olimpica/"
+        "texto": "MVP de la Liga Española",
+        "anio": 2026,
+        "fuente": "https://gritaradio.com/grecia-castro-nombrada-mvp-de-la-liga-espanola"
       },
       {
         "texto": "Campeona de la Copa de la Reina 2025 con Avarca de Menorca",
@@ -473,7 +485,7 @@
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/158792",
       "clubId": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca"
     },
-    "revisado": "2026-11-09"
+    "revisado": "2026-12-07"
   },
   {
     "slug": "argentina-ung",
