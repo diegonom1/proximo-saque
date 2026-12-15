@@ -533,6 +533,12 @@
         "pais": "Estados Unidos",
         "temporada": "2020-23",
         "fuente": "https://www.lovb.com/teams/lovb-miami-volleyball/athletes/argentina-ung"
+      },
+      {
+        "club": "Savino Del Bene Scandicci",
+        "pais": "Italia",
+        "temporada": "2025-26",
+        "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more"
       }
     ],
     "redes": [
@@ -564,14 +570,14 @@
         "fuente": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/2025/players/173462"
       },
       {
-        "texto": "Tercer equipo All-American de la AVCA",
-        "anio": 2024,
-        "fuente": "https://www.lovb.com/teams/lovb-miami-volleyball/athletes/argentina-ung"
+        "texto": "Tercer lugar en Serie A1 Italiana",
+        "anio": 2026,
+        "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more"
       },
       {
-        "texto": "2024 All-Big 12 First Team",
-        "anio": 2024,
-        "fuente": "https://sports.yahoo.com/articles/lovb-miami-now-roster-first-170322750.html"
+        "texto": "Segundo lugar en CEV Champions League",
+        "anio": 2026,
+        "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more"
       }
     ],
     "fotos": {
@@ -595,7 +601,7 @@
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/173462",
       "origen": "https://www.elimparcial.com/deporte/2026/07/26/de-hermosillo-a-miami-argentina-ung-jugara-con-la-nueva-franquicia-de-la-liga-profesional-de-voleibol-de-estados-unidos/"
     },
-    "revisado": "2026-11-16"
+    "revisado": "2026-12-15"
   },
   {
     "slug": "marian-ovalle",
@@ -643,6 +649,18 @@
         "pais": "USA",
         "temporada": "2024-25",
         "fuente": "https://women.volleybox.net/texas-at-el-paso-univ-t5282"
+      },
+      {
+        "club": "Club Sonder",
+        "pais": "Argentina",
+        "temporada": "2025-26",
+        "fuente": "https://women.volleybox.net/club-sonder-t7613"
+      },
+      {
+        "club": "UTEP Miners",
+        "pais": "Estados Unidos",
+        "temporada": "2024-25",
+        "fuente": "https://utepminers.com/sports/womens-volleyball/roster/marian-ovalle/10651"
       }
     ],
     "redes": [
@@ -662,6 +680,11 @@
         "texto": "Primer equipo All-American de la NJCAA",
         "anio": 2021,
         "fuente": "https://nmmiathletics.com/sports/wvball/2021-22/releases/20211201jf6ft4"
+      },
+      {
+        "texto": "Superó los 1,000 puntos en su carrera universitaria con UTEP",
+        "anio": 2024,
+        "fuente": "https://utepminers.com/sports/womens-volleyball/roster/marian-ovalle/10651"
       }
     ],
     "fotos": {
@@ -685,7 +708,7 @@
       "clubId": "https://diario.mx/deportes/2026/aug/31/voleibolista-juarense-acuerda-con-el-ok-formis-para-la-temporada-2026-2027-1136031.html",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/168962"
     },
-    "revisado": "2026-11-16"
+    "revisado": "2026-12-15"
   },
   {
     "slug": "arleth-marquez",
@@ -715,6 +738,18 @@
         "pais": "México",
         "temporada": null,
         "fuente": null
+      },
+      {
+        "club": "Tigres UANL",
+        "pais": "México",
+        "temporada": "2025-26",
+        "fuente": "https://women.volleybox.net/tigres-uanl-t6380"
+      },
+      {
+        "club": "Indomables",
+        "pais": "México",
+        "temporada": "2024-25",
+        "fuente": "https://women.volleybox.net/es/arleth-marquez-p100594"
       }
     ],
     "redes": [],
@@ -743,6 +778,11 @@
         "texto": "Participación en los Juegos Centroamericanos y del Caribe Santo Domingo 2026",
         "anio": 2026,
         "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
+      },
+      {
+        "texto": "Participación en Juegos Centroamericanos y del Caribe Santo Domingo 2026",
+        "anio": 2026,
+        "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
       }
     ],
     "fotos": {
@@ -766,7 +806,7 @@
       "clubId": "https://women.volleybox.net/es/arleth-marquez-p100594",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/191994"
     },
-    "revisado": "2026-11-16"
+    "revisado": "2026-12-15"
   },
   {
     "slug": "jocelyn-urias",
@@ -838,6 +878,36 @@
         "pais": "Estados Unidos",
         "temporada": "2015-19",
         "fuente": "https://wsucougars.com/sports/womens-volleyball/roster/jocelyn-urias/8261"
+      },
+      {
+        "club": "CSM Lugoj",
+        "pais": "Rumania",
+        "temporada": null,
+        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
+      },
+      {
+        "club": "CSM Trgoviște",
+        "pais": "Rumania",
+        "temporada": null,
+        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
+      },
+      {
+        "club": "Haro Rioja Vóley",
+        "pais": "España",
+        "temporada": null,
+        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
+      },
+      {
+        "club": "Washington State University",
+        "pais": "Estados Unidos",
+        "temporada": null,
+        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
+      },
+      {
+        "club": "Baja California",
+        "pais": "México",
+        "temporada": null,
+        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
       }
     ],
     "redes": [],
@@ -895,7 +965,7 @@
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/136134",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/136134"
     },
-    "revisado": "2026-11-16"
+    "revisado": "2026-12-15"
   },
   {
     "slug": "joseline-landeros",
