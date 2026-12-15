@@ -1,17 +1,17 @@
 {
-  "ultimaCorrida": "2026-12-10T23:49:00-06:00",
+  "ultimaCorrida": "2026-12-15T04:04:00-06:00",
   "revisado": {
-    "rankings": "2026-12-07",
+    "rankings": "2026-12-15",
     "perfil:uxue-guereca": "2026-12-07",
     "perfil:samantha-bricio": "2026-12-07",
     "perfil:sofia-maldonado": "2026-12-07",
     "perfil:grecia-castro": "2026-12-07",
     "dondever:proximo-torneo": "2026-11-05",
     "dondever:serie-a1-it": "2026-11-05",
-    "perfil:argentina-ung": "2026-11-16",
-    "perfil:marian-ovalle": "2026-11-16",
-    "perfil:arleth-marquez": "2026-11-16",
-    "perfil:jocelyn-urias": "2026-11-16",
+    "perfil:argentina-ung": "2026-12-15",
+    "perfil:marian-ovalle": "2026-12-15",
+    "perfil:arleth-marquez": "2026-12-15",
+    "perfil:jocelyn-urias": "2026-12-15",
     "dondever:superliga-br": "2026-11-05",
     "dondever:superliga-cn": "2026-11-05",
     "perfil:joseline-landeros": "2026-11-23",
@@ -26,51 +26,107 @@
   "pendientes": [],
   "propuestas": [
     {
-      "clave": "perfil:uxue-guereca:destacado:best outside hitter polish tauron liga",
+      "clave": "perfil:argentina-ung:club:savino del bene scandicci|2025-26",
       "seccion": "Perfiles",
-      "texto": "Uxue Guereca: sale \"Mejor atacante y mejor anotadora del Final Four NORCECA 2024\" (2024) y entra \"Best Outside Hitter, Polish Tauron Liga\" (2026)",
-      "fuente": "https://www.palmbeachpost.com/story/sports/college/volleyball/2026/07/17/lovb-miami-new-roster-pro-volleyball-season/90926663007",
-      "fecha": "2026-12-07"
+      "texto": "Argentina Ung: club Savino Del Bene Scandicci (2025-26)",
+      "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more",
+      "fecha": "2026-12-15"
     },
     {
-      "clave": "perfil:samantha-bricio:estaturaCm:188",
+      "clave": "perfil:argentina-ung:destacado:tercer lugar en serie a1 italiana",
       "seccion": "Perfiles",
-      "texto": "Samantha Bricio: estaturaCm 188",
-      "fuente": "https://paralelo19.tv/deportes/2026/10/05/samantha-bricio-regresa-superliga-china-beijing-arctic-ocean",
-      "fecha": "2026-12-07"
+      "texto": "Argentina Ung: sale \"Tercer equipo All-American de la AVCA\" (2024) y entra \"Tercer lugar en Serie A1 Italiana\" (2026)",
+      "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more",
+      "fecha": "2026-12-15"
     },
     {
-      "clave": "perfil:samantha-bricio:club:fenerbahce|2021-22",
+      "clave": "perfil:argentina-ung:destacado:segundo lugar en cev champions league",
       "seccion": "Perfiles",
-      "texto": "Samantha Bricio: club Fenerbahçe (2021-22)",
-      "fuente": "https://www.e-consulta.com/deportes/samantha-bricio-vuelve-a-china",
-      "fecha": "2026-12-07"
+      "texto": "Argentina Ung: sale \"2024 All-Big 12 First Team\" (2024) y entra \"Segundo lugar en CEV Champions League\" (2026)",
+      "fuente": "https://www.lovb.com/news/international-standouts-come-stateside-lovb-signs-four-more",
+      "fecha": "2026-12-15"
     },
     {
-      "clave": "perfil:samantha-bricio:destacado:honda sports award for volleyball",
+      "clave": "perfil:marian-ovalle:club:club sonder|2025-26",
       "seccion": "Perfiles",
-      "texto": "Samantha Bricio: sale \"Jugadora del Año de la NCAA con USC\" (2015) y entra \"Honda Sports Award for volleyball\" (2016)",
-      "fuente": "https://women.volleybox.net/ace-serves-by-samantha-bricio-in-womens-volleyball-world-championship-2018-m25011",
-      "fecha": "2026-12-07"
+      "texto": "Marian Ovalle: club Club Sonder (2025-26)",
+      "fuente": "https://women.volleybox.net/club-sonder-t7613",
+      "fecha": "2026-12-15"
     },
     {
-      "clave": "perfil:grecia-castro:club:avarca de menorca|2025-26",
+      "clave": "perfil:marian-ovalle:club:utep miners|2024-25",
       "seccion": "Perfiles",
-      "texto": "Grecia Castro: club Avarca de Menorca (2025-26)",
-      "fuente": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca",
-      "fecha": "2026-12-07"
+      "texto": "Marian Ovalle: club UTEP Miners (2024-25)",
+      "fuente": "https://utepminers.com/sports/womens-volleyball/roster/marian-ovalle/10651",
+      "fecha": "2026-12-15"
     },
     {
-      "clave": "perfil:grecia-castro:destacado:mvp de la liga espanola",
+      "clave": "perfil:marian-ovalle:destacado:supero los 1 000 puntos en su carrera universitaria con utep",
       "seccion": "Perfiles",
-      "texto": "Grecia Castro: sale \"Medallista de bronce en los XIX Juegos Panamericanos\" (2023) y entra \"MVP de la Liga Española\" (2026)",
-      "fuente": "https://gritaradio.com/grecia-castro-nombrada-mvp-de-la-liga-espanola",
-      "fecha": "2026-12-07"
+      "texto": "Marian Ovalle: Superó los 1,000 puntos en su carrera universitaria con UTEP",
+      "fuente": "https://utepminers.com/sports/womens-volleyball/roster/marian-ovalle/10651",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:arleth-marquez:club:tigres uanl|2025-26",
+      "seccion": "Perfiles",
+      "texto": "Arleth Márquez: club Tigres UANL (2025-26)",
+      "fuente": "https://women.volleybox.net/tigres-uanl-t6380",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:arleth-marquez:club:indomables|2024-25",
+      "seccion": "Perfiles",
+      "texto": "Arleth Márquez: club Indomables (2024-25)",
+      "fuente": "https://women.volleybox.net/es/arleth-marquez-p100594",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:arleth-marquez:destacado:participacion en juegos centroamericanos y del caribe santo domingo 2026",
+      "seccion": "Perfiles",
+      "texto": "Arleth Márquez: Participación en Juegos Centroamericanos y del Caribe Santo Domingo 2026",
+      "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:jocelyn-urias:club:csm lugoj|",
+      "seccion": "Perfiles",
+      "texto": "Jocelyn Urías: club CSM Lugoj (temporada por confirmar)",
+      "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:jocelyn-urias:club:csm trgoviste|",
+      "seccion": "Perfiles",
+      "texto": "Jocelyn Urías: club CSM Trgoviște (temporada por confirmar)",
+      "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:jocelyn-urias:club:haro rioja voley|",
+      "seccion": "Perfiles",
+      "texto": "Jocelyn Urías: club Haro Rioja Vóley (temporada por confirmar)",
+      "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:jocelyn-urias:club:washington state university|",
+      "seccion": "Perfiles",
+      "texto": "Jocelyn Urías: club Washington State University (temporada por confirmar)",
+      "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
+      "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:jocelyn-urias:club:baja california|",
+      "seccion": "Perfiles",
+      "texto": "Jocelyn Urías: club Baja California (temporada por confirmar)",
+      "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
+      "fecha": "2026-12-15"
     }
   ],
   "rechazos": [],
   "tavily": {
     "mes": "2026-12",
-    "creditos": 162
+    "creditos": 218
   }
 }
