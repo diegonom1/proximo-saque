@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-15T04:04:00-06:00",
+  "actualizado": "2026-12-17T11:54:00-06:00",
   "partidos": [
     {
       "id": "club-nancy-2026-12-19",
@@ -7,7 +7,7 @@
       "clubId": "nancy",
       "torneoId": null,
       "ligaId": "ligue-a-fr",
-      "inicio": "2026-12-19T14:00:00+01:00",
+      "inicio": "2026-12-19T13:30:00+01:00",
       "zonaSede": "Europe/Paris",
       "horaConfirmada": true,
       "local": "France Avenir",
@@ -73,8 +73,8 @@
       "local": "Laica Cioccolato Uyba",
       "visitante": "Prosecco Doc A.Carraro Imoco Conegliano",
       "nuestro": "local",
-      "competencia": "Serie A1 femminile · 2a Giornata - Ritorno",
-      "sede": "E-Work Biella Forum - Biella",
+      "competencia": "LVF A1 Fineco · 2a Giornata - Ritorno",
+      "sede": "Biella",
       "convocadas": null,
       "transmision": [],
       "fuente": "https://www.legavolleyfemminile.it/club/uyba-busto-arsizio/710946/calendario",
@@ -529,9 +529,9 @@
       "revisado": "2026-12-07"
     },
     "usmp": {
-      "texto": "La Liga Peruana de Vóley 2026-27 se encuentra en desarrollo; la información disponible sobre el calendario no detalla partidos programados entre el 15 de diciembre de 2026 y el 29 de enero de 2027.",
-      "fuente": "https://fpv.org.pe/liga-peruana-de-voley-betsson-25-26",
-      "revisado": "2026-12-15"
+      "texto": "La Liga Nacional Superior de Voleibol Femenina 2026/27 se encuentra en desarrollo.",
+      "fuente": "https://fpv.org.pe/team/asociacion-deportiva-universidad-san-martin-de-porres-voleibol",
+      "revisado": "2026-12-17"
     },
     "beijing": {
       "texto": "Temporada 2026-2027 en curso; inició el 7 de noviembre de 2026 y finalizará el 25 de marzo de 2027.",
@@ -539,14 +539,14 @@
       "revisado": "2026-11-26"
     },
     "sesi-bauru": {
-      "texto": "Temporada 2026/2027 en curso.",
+      "texto": "La temporada de la Superliga Brasileira 2026/27 está en curso, pero el calendario oficial disponible no detalla partidos específicos del Sesi Vôlei Bauru para el periodo del 17 al 21 de diciembre de 2026; la tabla de la CBV muestra enfrentamientos pendientes sin fecha ni hora confirmada para esas fechas.",
       "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
-      "revisado": "2026-11-30"
+      "revisado": "2026-12-17"
     },
     "tigres-uanl": {
-      "texto": "La Conferencia Nacional de Voleibol 2026/27 se encuentra activa, pero el calendario oficial de partidos futuros con fecha y hora no está disponible en las fuentes consultadas.",
-      "fuente": "https://volleybox.net/it/tigres-uanl-t2386/matches",
-      "revisado": "2026-12-15"
+      "texto": "Tournament in progress.",
+      "fuente": "https://women.volleybox.net/tigres-uanl-t6380",
+      "revisado": "2026-12-17"
     },
     "guerreras-puebla": {
       "texto": "La temporada 2026/27 de la LVP Mx femenil inicia el 17 de enero de 2027.",
@@ -564,9 +564,9 @@
       "revisado": "2026-12-15"
     },
     "tijuca-tenis-clube": {
-      "texto": "Temporada regular de la Superliga Brasileira B 2026/27 en curso.",
-      "fuente": "https://women.volleybox.net/pt/women-brazilian-superliga-b-2026-27-o44174",
-      "revisado": "2026-12-15"
+      "texto": "La temporada de la Superliga B 2026/27 está en curso, pero los partidos de las rondas 2 a 13 no tienen fechas o horas específicas asignadas en las fuentes consultadas.",
+      "fuente": "https://women.volleybox.net/tijuca-tenis-clube-t4540/matches",
+      "revisado": "2026-12-17"
     }
   }
 }
