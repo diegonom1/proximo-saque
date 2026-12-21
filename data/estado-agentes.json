@@ -1,7 +1,7 @@
 {
-  "ultimaCorrida": "2026-12-17T11:54:00-06:00",
+  "ultimaCorrida": "2026-12-21T15:03:00-06:00",
   "revisado": {
-    "rankings": "2026-12-15",
+    "rankings": "2026-12-21",
     "perfil:uxue-guereca": "2026-12-07",
     "perfil:samantha-bricio": "2026-12-07",
     "perfil:sofia-maldonado": "2026-12-07",
@@ -14,10 +14,10 @@
     "perfil:jocelyn-urias": "2026-12-15",
     "dondever:superliga-br": "2026-11-05",
     "dondever:superliga-cn": "2026-11-05",
-    "perfil:joseline-landeros": "2026-11-23",
-    "perfil:aitana-tanguma": "2026-11-23",
-    "perfil:paola-rivera": "2026-11-23",
-    "perfil:paulett-munoz": "2026-11-23",
+    "perfil:joseline-landeros": "2026-12-21",
+    "perfil:aitana-tanguma": "2026-12-21",
+    "perfil:paola-rivera": "2026-12-21",
+    "perfil:paulett-munoz": "2026-12-21",
     "perfil:aime-topete": "2026-11-30",
     "perfil:karina-flores": "2026-11-30",
     "perfil:melanie-parra": "2026-11-30",
@@ -122,11 +122,46 @@
       "texto": "Jocelyn Urías: club Baja California (temporada por confirmar)",
       "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27",
       "fecha": "2026-12-15"
+    },
+    {
+      "clave": "perfil:joseline-landeros:destacado:participacion en norceca final four",
+      "seccion": "Perfiles",
+      "texto": "Joseline Landeros: sale \"Mejor recepción del Final Four NORCECA 2022\" (2022) y entra \"Participación en NORCECA Final Four\" (2024)",
+      "fuente": "https://women.volleybox.net/tr/joseline-landeros-p13898/awards",
+      "fecha": "2026-12-21"
+    },
+    {
+      "clave": "perfil:aitana-tanguma:posicion:\"Atacante\"",
+      "seccion": "Perfiles",
+      "texto": "Aitana Tanguma: posicion Atacante",
+      "fuente": "https://women.volleybox.net/udem-t12132",
+      "fecha": "2026-12-21"
+    },
+    {
+      "clave": "perfil:aitana-tanguma:club:udem|2025-26",
+      "seccion": "Perfiles",
+      "texto": "Aitana Tanguma: club UDEM (2025-26)",
+      "fuente": "https://women.volleybox.net/udem-t12132",
+      "fecha": "2026-12-21"
+    },
+    {
+      "clave": "perfil:aitana-tanguma:club:udem|2024-25",
+      "seccion": "Perfiles",
+      "texto": "Aitana Tanguma: club UDEM (2024-25)",
+      "fuente": "https://women.volleybox.net/udem-t12132",
+      "fecha": "2026-12-21"
+    },
+    {
+      "clave": "perfil:paola-rivera:destacado:mejor acomodadora de la liga peruana de voleibol",
+      "seccion": "Perfiles",
+      "texto": "Paola Rivera: sale \"Campeonato Mundial 2025 con México\" (2025) y entra \"Mejor Acomodadora de la Liga Peruana de Voleibol\" (2026)",
+      "fuente": "https://rpp.pe/voley/mas-voley/liga-peruana-de-voley-paola-rivera-renovo-por-una-temporada-con-san-martin-noticia-1696725",
+      "fecha": "2026-12-21"
     }
   ],
   "rechazos": [],
   "tavily": {
     "mes": "2026-12",
-    "creditos": 245
+    "creditos": 301
   }
 }
