@@ -697,6 +697,84 @@ describe('búsqueda hecha por el código', () => {
   });
 });
 
+describe('radar de fichajes', () => {
+  const NOTA = 'https://volleynews.it/uyba-separazione-melanie-parra';
+  const nota = (extra = {}) => ({ url: NOTA, titulo: 'UYBA, ufficiale la separazione con Melanie Parra', contenido: 'Le strade di UYBA e Melanie Parra si separano.', fecha: '2026-11-03', ...extra });
+  // `porJugadora`: lo que devuelve la búsqueda de noticias de cada una; las demás, nada.
+  const buscadorRadar = (porJugadora = {}) => {
+    const consultas = [];
+    return {
+      consultas,
+      noticias: async ({ texto, desde }) => {
+        consultas.push({ texto, desde });
+        return Object.entries(porJugadora).find(([nombre]) => texto.includes(nombre))?.[1] ?? [];
+      },
+      investigar: async () => ({ resultados: [{ url: NOTA, titulo: 'Melanie Parra', contenido: 'Melanie Parra' }] }),
+      resumen: async () => ({ proveedor: 'Tavily', corrida: consultas.length, mes: 40, limite: 800 }),
+      usarPrevios: () => {},
+    };
+  };
+  const correrRadar = async (buscador, opciones = {}) => {
+    const llamar = llamarCon();
+    const r = await correr({ dirDatos: dir, dirFotos: fotos, llamar, buscador, verificar: crearVerificador({ red: false }), ahora: AHORA, ...opciones });
+    return { r, perfiles: llamar.llamadas.filter((l) => l.agente === '02-perfil').map((l) => l.clave) };
+  };
+
+  it('una nota de fichaje reciente adelanta la revisión de su perfil', async () => {
+    const { r, perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota()] }));
+    expect(perfiles).toContain('melanie-parra');
+    expect(r.resumen).toContain('Melanie Parra: UYBA, ufficiale la separazione');
+  });
+  it('sin ninguna nota sigue la rotación de siempre', async () => {
+    const { perfiles } = await correrRadar(buscadorRadar());
+    expect(perfiles).not.toContain('melanie-parra');
+  });
+  it('una nota sin palabras de fichaje no cuenta', async () => {
+    const { perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota({ titulo: 'Melanie Parra in campo contro Chieri', contenido: 'Melanie Parra ha giocato.' })] }));
+    expect(perfiles).not.toContain('melanie-parra');
+  });
+  it('"firma" no se confunde con "confirma"', async () => {
+    const { perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota({ titulo: 'Melanie Parra confirma su regreso', contenido: 'Melanie Parra confirma.' })] }));
+    expect(perfiles).not.toContain('melanie-parra');
+  });
+  it('una nota de otra persona no cuenta', async () => {
+    const { perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota({ url: 'https://volleynews.it/stigrot', titulo: 'UYBA, ufficiale la separazione con Lena Stigrot', contenido: 'Lena Stigrot lascia.' })] }));
+    expect(perfiles).not.toContain('melanie-parra');
+  });
+  it('una nota de hace más de 10 días no cuenta', async () => {
+    const { perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota({ fecha: '2026-10-20' })] }));
+    expect(perfiles).not.toContain('melanie-parra');
+  });
+  it('si su perfil ya se revisó después de la nota, no se repite', async () => {
+    await cambiar('estado-agentes.json', (e) => { e.revisado['perfil:melanie-parra'] = '2026-11-04'; });
+    const { r, perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota()] }));
+    expect(perfiles).not.toContain('melanie-parra');
+    expect(r.resumen).toContain('ya se revisó después');
+  });
+  it('busca una vez por jugadora activa, en los últimos 10 días y en el idioma de su liga', async () => {
+    const b = buscadorRadar();
+    await correrRadar(b);
+    expect(b.consultas).toHaveLength(16);
+    expect(b.consultas.every((c) => c.desde === '2026-10-26')).toBe(true);
+    expect(b.consultas.find((c) => c.texto.includes('Melanie Parra')).texto).toContain('ufficiale');
+    expect(b.consultas.find((c) => c.texto.includes('Sofía Maldonado')).texto).toContain('contratada');
+    expect(b.consultas.find((c) => c.texto.includes('Grecia Castro')).texto).toContain('fichaje');
+  });
+  it('el jueves no toca el PR: deja su perfil primero para el lunes', async () => {
+    const { r, perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota()] }), { soloVerificar: true });
+    expect(perfiles).not.toContain('melanie-parra');
+    expect((await leer('estado-agentes.json')).pendientes).toEqual([{ agente: '02-perfil', clave: 'melanie-parra' }]);
+    expect(r.resumen).toContain('Melanie Parra');
+  });
+  it('sin créditos deja de buscar y la corrida sigue', async () => {
+    let n = 0;
+    const b = { ...buscadorRadar(), noticias: async () => { n += 1; throw Object.assign(new Error('límite de 800'), { sinCuota: true }); } };
+    const { r } = await correrRadar(b);
+    expect(n).toBe(1);
+    expect(r.resumen).toContain('límite de 800');
+  });
+});
+
 describe('cambios a partidos que ya existen', () => {
   const LIGA = 'https://cbv.com.br/tabela';
   const PRENSA2 = 'https://prensa.mx/nota';

@@ -42,7 +42,7 @@ Sitio de aficionados para seguir a la Selección Mexicana femenil de voleibol (c
 │  ├─ estado-agentes.json   qué revisó cada agente y cuándo (para rotar)
 │  └─ manual.json           correcciones humanas; siempre ganan
 ├─ scripts/
-│  ├─ agentes/              correr.mjs (orquestador), un módulo por agente, busquedas.mjs, reporte.mjs, temporadas.mjs, issue-temporadas.mjs
+│  ├─ agentes/              correr.mjs (orquestador), un módulo por agente, radar.mjs, busquedas.mjs, reporte.mjs, temporadas.mjs, issue-temporadas.mjs
 │  ├─ lib/                  tiempo.mjs, fusion.mjs, validar.mjs, gemini.mjs, fuentes.mjs, busqueda.mjs, evidencia.mjs, nombres.mjs, torneos.mjs, rankings-oficiales.mjs, fotos-sin-credito.mjs
 │  ├─ pruebas/              respuestas simuladas por agente (IA_SIMULADA), páginas reales y datos-base/ (data/ fijo para las pruebas)
 │  └─ fotos/                procesar.py (npm run fotos): prepara las fotos, solo en local
@@ -443,6 +443,8 @@ Los contextos están en `agentes/` (ver `agentes/README.md`). Para cada llamada,
 ### Orquestador `scripts/agentes/correr.mjs`
 
 Orden de cada corrida semanal. Antes de todo, y antes de los `pendientes`, van las tareas de lo que está por jugarse: 04 si la Selección juega en los próximos 7 días y 03 de cada club que juega en ese rango.
+
+**Radar de fichajes** (`scripts/agentes/radar.mjs`, lunes y jueves, sin IA): justo después, una búsqueda de noticias de Tavily por jugadora activa (`start_date` de hace 10 días, `DIAS_RADAR`), con su nombre entre comillas y palabras de fichaje en el idioma de la liga de su club (`PALABRAS`: fichaje, firma, refuerzo, se despide, ufficiale, lascia, separazione, contratada, signs, joins…; sin club, en español). Una nota cuenta si la menciona, trae una de esas palabras completas (en su idioma, en español o en inglés) y no es de antes de la ventana. Si hay nota, el lunes su perfil (02) se revisa en esa misma corrida, antes de los `pendientes` y aunque no le toque en la rotación; si ya se revisó después de la nota, no se repite. El jueves no toca el PR: su perfil queda primero en `pendientes` para el lunes. Cuesta 1 crédito por jugadora activa y por corrida (16 × ~8.7 corridas ≈ 140 créditos al mes). El resumen lista cada nota con su fecha.
 
 1. **06 Rankings**: sin IA, cada lunes y sin gastar presupuesto. Lee el API de la FIVB y la página de NORCECA (`scripts/lib/rankings-oficiales.mjs`). Si una fuente falla o cambia de forma, conserva el dato anterior y lo avisa en el resumen.
    Luego, también sin IA, `scripts/agentes/temporadas.mjs` revisa las ligas con seleccionadas activas: avisa en "Por revisar", en las dudas del PR y en un issue si la temporada ya debería haber terminado (`2026-27` termina el 30 de junio de 2027) o si `calendarioOficialUrl` deja de responder (404, 5xx o sin conexión, con un reintento; 401, 403 y 429 son bots bloqueados y no cuentan). No cambia datos: `temporada` y `calendarioOficialUrl` se actualizan a mano.

@@ -25,6 +25,7 @@ import { ARCHIVO_AVISOS } from './issue-temporadas.mjs';
 import * as partidos from './partidos.mjs';
 import * as perfil from './perfil.mjs';
 import * as plantel from './plantel.mjs';
+import * as radar from './radar.mjs';
 import * as rankings from './rankings.mjs';
 import { crearReporte } from './reporte.mjs';
 import * as seleccion from './seleccion.mjs';
@@ -260,6 +261,10 @@ export async function correr({
     if (seleccion.juegaPronto(ctx.datos, ahora, hastaVerificar)) await ejecutar(seleccion.AGENTE);
     for (const club of partidos.clubesPorVerificar(ctx.datos, aprobados.clubes, ahora, hastaVerificar)) await ejecutar(partidos.AGENTE, club);
   }
+  // Radar de fichajes: quien sale en una nota de fichaje reciente se revisa en esta corrida.
+  // El jueves no se toca el PR: su perfil va primero el lunes.
+  const porRadar = llamar ? await radar.revisar(ctx) : [];
+  if (!soloVerificar) for (const slug of porRadar) await ejecutar(perfil.AGENTE, slug);
   if (llamar && soloVerificar) {
     for (const club of partidos.clubesSinPartidos(ctx.datos, aprobados.clubes, ahora)) await ejecutar(partidos.AGENTE, club);
   }
@@ -290,7 +295,8 @@ export async function correr({
   ctx.datos.partidos.actualizado = marcaDeTiempo;
   ctx.datos.estado.ultimaCorrida = marcaDeTiempo;
   // Los pendientes son del lunes: la verificación del jueves no los corre ni los pierde.
-  ctx.datos.estado.pendientes = soloVerificar ? previos : pendientes;
+  const delRadar = porRadar.map((slug) => ({ agente: perfil.AGENTE, clave: slug })).filter((p) => !previos.some((x) => x.agente === p.agente && x.clave === p.clave));
+  ctx.datos.estado.pendientes = soloVerificar ? [...previos, ...delRadar] : pendientes;
 
   const cambiados = await escribir(dirDatos, ctx.datos, crudos, seco);
   if (!seco) {

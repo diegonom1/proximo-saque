@@ -32,6 +32,12 @@ function sinCuota(mensaje) {
 }
 
 const recortar = (texto) => (texto ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_FRAGMENTO);
+// Tavily da la fecha en formatos distintos ("2026-11-24", "Mon, 24 Nov 2026 10:00:00 GMT").
+export function fechaPublicada(valor) {
+  const ms = Date.parse(valor ?? '');
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString().slice(0, 10);
+}
+
 // Los saltos de línea se conservan: separan las filas de un calendario.
 const textoDePagina = (texto) => (texto ?? '').replace(/[^\S\n]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 
@@ -88,6 +94,24 @@ export function crearBuscadorTavily({ clave, fetch: pedir = globalThis.fetch, li
     return results;
   }
 
+  // Noticias publicadas desde `desde` (AAAA-MM-DD), con su fecha. Para el radar de fichajes:
+  // 1 crédito y sin extraer páginas, porque solo decide a quién revisarle el perfil.
+  async function noticias({ texto, desde, max = 5 }) {
+    await preparar();
+    reservar(1);
+    const { results = [] } = await post('/search', {
+      query: texto,
+      search_depth: 'basic',
+      max_results: max,
+      start_date: desde,
+      include_published_date: true,
+      exclude_domains: EXCLUIDOS,
+    });
+    return results
+      .filter((r) => urlValida(r.url) && !esDominio(r.url, REDES_SOCIALES) && !esVideoSuelto(r.url))
+      .map((r) => ({ url: r.url, titulo: r.title ?? null, contenido: recortar(r.content), fecha: fechaPublicada(r.published_date) }));
+  }
+
   // `avanzado` lee tablas y contenido incrustado; cuesta el doble.
   // Sin `query`: con ella Tavily devuelve solo unos fragmentos y deja fuera filas del calendario.
   async function extraer(urls, avanzado) {
@@ -136,6 +160,7 @@ export function crearBuscadorTavily({ clave, fetch: pedir = globalThis.fetch, li
 
   return {
     investigar,
+    noticias,
     resumen,
     usarPrevios(n) {
       previos = Math.max(previos, n);

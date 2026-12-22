@@ -223,3 +223,19 @@ describe('créditos', () => {
     expect(() => crearBuscadorTavily({ clave: '' })).toThrow('TAVILY_API_KEY');
   });
 });
+
+describe('noticias del radar', () => {
+  it('pide la fecha de publicación desde el día dado y cuesta 1 crédito', async () => {
+    const pedir = api({ resultados: [{ url: 'https://a.mx/nota', title: 'Firma', content: 'texto', published_date: 'Mon, 24 Nov 2026 10:00:00 GMT' }] });
+    const b = buscador(pedir);
+    const r = await b.noticias({ texto: '"Melanie Parra" ufficiale', desde: '2026-11-14' });
+    expect(r).toEqual([{ url: 'https://a.mx/nota', titulo: 'Firma', contenido: 'texto', fecha: '2026-11-24' }]);
+    expect(cuerpos(pedir, '/search')[0]).toMatchObject({ start_date: '2026-11-14', include_published_date: true, search_depth: 'basic' });
+    expect((await b.resumen()).corrida).toBe(1);
+  });
+  it('sin fecha legible queda en null y las redes sociales no pasan', async () => {
+    const pedir = api({ resultados: [{ url: 'https://a.mx/nota', title: 'A', content: 'x', published_date: 'ayer' }, { url: 'https://instagram.com/p/1', title: 'B', content: 'x' }] });
+    const r = await buscador(pedir).noticias({ texto: 'x', desde: '2026-11-14' });
+    expect(r).toEqual([{ url: 'https://a.mx/nota', titulo: 'A', contenido: 'x', fecha: null }]);
+  });
+});
