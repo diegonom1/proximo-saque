@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { SITIOS_LIGA, planPerfil } from './busquedas.mjs';
 import { confianza, consultar, proponer, sumarDias, textoN, validos } from './comun.mjs';
-import { OFICIALES } from './plantel.mjs';
+import { OFICIALES, esOficial } from './plantel.mjs';
 import { normalizarUrl } from '../lib/busqueda.mjs';
 import { compararFechas, dominio, esDominio, esListado, fechaDeUrl } from '../lib/fuentes.mjs';
 import { normal } from '../lib/fusion.mjs';
@@ -326,6 +326,11 @@ export async function correr(ctx, slug) {
     const fuente = await verificar(c.fuente);
     if (valor === null || !fuente) {
       ctx.reporte.descarto(AGENTE, `${nombre} de ${j.nombre}`, valor === null ? 'valor inválido' : `la fuente no pasó (${c.fuente ?? 'sin fuente'})`);
+      continue;
+    }
+    // La posición es la de su última lista con la Selección: la plantilla de un club no la cambia.
+    if (nombre === 'posicion' && !esOficial(fuente)) {
+      ctx.reporte.descarto(AGENTE, `posición de ${j.nombre}`, `no es una lista oficial de la Selección (${fuente})`);
       continue;
     }
     const texto = `${j.nombre}: ${nombre} ${typeof valor === 'object' ? JSON.stringify(valor) : valor}`;

@@ -627,12 +627,6 @@
         "fuente": "https://diario.mx/deportes/2026/aug/31/voleibolista-juarense-acuerda-con-el-ok-formis-para-la-temporada-2026-2027-1136031.html"
       },
       {
-        "club": "Sonder Rosario",
-        "pais": "Argentina",
-        "temporada": null,
-        "fuente": "https://diario.mx/deportes/2026/aug/31/voleibolista-juarense-acuerda-con-el-ok-formis-para-la-temporada-2026-2027-1136031.html"
-      },
-      {
         "club": "Texas at El Paso (UTEP)",
         "pais": "Estados Unidos",
         "temporada": "2022-23",
@@ -643,12 +637,6 @@
         "pais": "Estados Unidos",
         "temporada": "2021",
         "fuente": "https://nmmiathletics.com/sports/wvball/2021-22/releases/20211201jf6ft4"
-      },
-      {
-        "club": "University of Texas, El Paso",
-        "pais": "USA",
-        "temporada": "2024-25",
-        "fuente": "https://women.volleybox.net/texas-at-el-paso-univ-t5282"
       },
       {
         "club": "Club Sonder",
@@ -778,11 +766,6 @@
         "texto": "Participación en los Juegos Centroamericanos y del Caribe Santo Domingo 2026",
         "anio": 2026,
         "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
-      },
-      {
-        "texto": "Participación en Juegos Centroamericanos y del Caribe Santo Domingo 2026",
-        "anio": 2026,
-        "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
       }
     ],
     "fotos": {
@@ -878,36 +861,6 @@
         "pais": "Estados Unidos",
         "temporada": "2015-19",
         "fuente": "https://wsucougars.com/sports/womens-volleyball/roster/jocelyn-urias/8261"
-      },
-      {
-        "club": "CSM Lugoj",
-        "pais": "Rumania",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "CSM Trgoviște",
-        "pais": "Rumania",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Haro Rioja Vóley",
-        "pais": "España",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Washington State University",
-        "pais": "Estados Unidos",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Baja California",
-        "pais": "México",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
       }
     ],
     "redes": [],
@@ -1034,9 +987,9 @@
         "fuente": "https://norceca.info/?p=14671"
       },
       {
-        "texto": "Participación en NORCECA Final Four",
-        "anio": 2024,
-        "fuente": "https://women.volleybox.net/tr/joseline-landeros-p13898/awards"
+        "texto": "Mejor recepción del Final Four NORCECA 2022",
+        "anio": 2022,
+        "fuente": "https://norceca.info/argentina-ung-named-mvp-at-norceca-womens-final-four/"
       },
       {
         "texto": "Medalla de oro en el Final Four NORCECA 2026",
@@ -1082,7 +1035,7 @@
     "nombre": "Aitana Tanguma",
     "nombreCompleto": "Aitana Rettke Tanguma",
     "estado": "activa",
-    "posicion": "Atacante",
+    "posicion": "Central",
     "numero": 13,
     "capitana": false,
     "fechaNacimiento": "2008-03-10",
@@ -1098,12 +1051,6 @@
         "club": "UDEM",
         "pais": "México",
         "temporada": "2025-26",
-        "fuente": "https://women.volleybox.net/udem-t12132"
-      },
-      {
-        "club": "UDEM",
-        "pais": "México",
-        "temporada": "2024-25",
         "fuente": "https://women.volleybox.net/udem-t12132"
       }
     ],
@@ -1128,7 +1075,7 @@
     },
     "fuentes": {
       "numero": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
-      "posicion": "https://women.volleybox.net/udem-t12132",
+      "posicion": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",

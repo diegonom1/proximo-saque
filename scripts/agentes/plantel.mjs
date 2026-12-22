@@ -10,7 +10,7 @@ import { resolverJugadora, slugDe } from '../lib/nombres.mjs';
 export const AGENTE = '01-plantel';
 
 export const OFICIALES = ['fmvb.org', 'norceca.net', 'norceca.info', 'fivb.com', 'fivb.org', 'volleyballworld.com', 'panamsports.org', 'centrocaribesports.org'];
-const esOficial = (url) => OFICIALES.some((d) => dominio(url) === d || dominio(url)?.endsWith(`.${d}`));
+export const esOficial = (url) => OFICIALES.some((d) => dominio(url) === d || dominio(url)?.endsWith(`.${d}`));
 
 const POSICIONES = ['Acomodadora', 'Opuesta', 'Atacante', 'Central', 'Líbero'];
 const esquemaIntegrante = z.object({
