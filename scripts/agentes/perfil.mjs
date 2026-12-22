@@ -3,7 +3,8 @@
 import { z } from 'zod';
 import { planPerfil } from './busquedas.mjs';
 import { confianza, consultar, proponer, textoN, validos } from './comun.mjs';
-import { esListado } from '../lib/fuentes.mjs';
+import { normalizarUrl } from '../lib/busqueda.mjs';
+import { compararFechas, esListado, fechaDeUrl } from '../lib/fuentes.mjs';
 import { normal } from '../lib/fusion.mjs';
 import { slugDe } from '../lib/nombres.mjs';
 import { zonaValida } from '../lib/tiempo.mjs';
@@ -84,7 +85,7 @@ function crearClub(ctx, valor) {
   return id;
 }
 
-async function cambiarClub(ctx, j, c, verificar) {
+async function cambiarClub(ctx, j, c, verificar, fechaDe = fechaDeUrl) {
   if (!c?.valor) return false;
   const r = esquemaClub.safeParse(c.valor);
   const fuente = await verificar(c.fuente);
@@ -95,6 +96,13 @@ async function cambiarClub(ctx, j, c, verificar) {
   const valor = r.data;
   const id = buscarClub(ctx.datos.clubes, valor.nombre);
   if (id && id === j.clubId) return false;
+  // Si las fuentes se contradicen, gana la más reciente: una separación de noviembre le gana a una renovación de febrero.
+  const nueva = fechaDe(fuente);
+  const vigente = fechaDelClub(ctx, j, fechaDe);
+  if (compararFechas(nueva, vigente) < 0) {
+    ctx.reporte.descarto(AGENTE, `club de ${j.nombre}: ${valor.nombre} (${nueva})`, `la fuente de ${ctx.datos.clubes[j.clubId]?.nombre ?? 'su club'} es más reciente (${vigente})`);
+    return false;
+  }
   if (c.confianza === 'baja') {
     ctx.reporte.duda(`Posible cambio de club de ${j.nombre}: ${valor.nombre}`, fuente);
     return false;
@@ -127,6 +135,32 @@ const ZONA_DE_PAIS = {
   Alemania: 'Europe/Berlin', China: 'Asia/Shanghai', Eslovenia: 'Europe/Ljubljana', España: 'Europe/Madrid', Francia: 'Europe/Paris', Grecia: 'Europe/Athens',
   Italia: 'Europe/Rome', México: 'America/Mexico_City', Perú: 'America/Lima', Polonia: 'Europe/Warsaw', Rumania: 'Europe/Bucharest', Turquía: 'Europe/Istanbul',
 };
+
+const nombresDe = (club) => new Set([club?.nombre, ...(club?.alias ?? [])].filter(Boolean).map(normal));
+
+// La fuente más reciente que respalda su club actual: la del club o la de su historial de esta temporada.
+function fechaDelClub(ctx, j, fechaDe) {
+  if (!j.clubId) return null;
+  const nombres = nombresDe(ctx.datos.clubes[j.clubId]);
+  const actual = temporadaActual(ctx.hoy);
+  const fechas = [j.fuentes.clubId, ...j.historialClubes.filter((h) => nombres.has(normal(h.club)) && esTemporada(h.temporada, actual)).map((h) => h.fuente)]
+    .map((u) => (u ? fechaDe(u) : null)).filter(Boolean);
+  return fechas.reduce((max, f) => (compararFechas(f, max) > 0 || !max ? f : max), null);
+}
+
+// Con club, el historial de esta temporada puede contradecirlo: un club distinto con una fuente más
+// reciente que la del club actual es un cambio de club, aunque Gemini repita el que ya teníamos.
+function clubMasReciente(ctx, j, fechaDe) {
+  const vigente = fechaDelClub(ctx, j, fechaDe);
+  if (!vigente) return null;
+  const nombres = nombresDe(ctx.datos.clubes[j.clubId]);
+  const actual = temporadaActual(ctx.hoy);
+  return j.historialClubes
+    .filter((h) => h.fuente && esTemporada(h.temporada, actual) && !nombres.has(normal(h.club)) && buscarClub(ctx.datos.clubes, h.club) !== j.clubId)
+    .map((h) => ({ h, fecha: fechaDe(h.fuente) }))
+    .filter((x) => compararFechas(x.fecha, vigente) > 0)
+    .sort((a, b) => compararFechas(b.fecha, a.fecha))[0]?.h ?? null;
+}
 
 // Sin club, el historial de esta temporada dice dónde juega. Lo guardado ya pasó su verificación.
 function clubDelHistorial(ctx, j) {
@@ -200,7 +234,10 @@ export async function correr(ctx, slug) {
     },
     faltan: [...campos.filter((c) => j[c] === null), ...(club ? [] : ['club']), 'historialClubes', 'redes', 'destacados'],
   };
-  const { respuesta, verificar: verificarFuente } = await consultar(ctx, AGENTE, slug, entrada, esquema, planPerfil(ctx, j, club));
+  const { respuesta, verificar: verificarFuente, resultados = [] } = await consultar(ctx, AGENTE, slug, entrada, esquema, planPerfil(ctx, j, club));
+  // La fecha de publicación que dio el buscador; si no, la de la URL.
+  const fechas = new Map(resultados.filter((r) => r.fecha).map((r) => [normalizarUrl(r.url), r.fecha]));
+  const fechaDe = (url) => fechas.get(normalizarUrl(url)) ?? fechaDeUrl(url);
   // Una búsqueda, un filtro o una lista de jugadoras no es su ficha, aunque la nombre.
   const verificar = async (url) => (esListado(url) ? null : verificarFuente(url));
   if (respuesta.slug !== slug) throw new Error(`la respuesta es de ${respuesta.slug}, no de ${slug}`);
@@ -223,7 +260,8 @@ export async function correr(ctx, slug) {
     j.fuentes[nombre] = fuente;
     datosNuevos += 1;
   }
-  if (await cambiarClub(ctx, j, respuesta.club, verificar)) datosNuevos += 1;
+  const cambioClub = await cambiarClub(ctx, j, respuesta.club, verificar, fechaDe);
+  if (cambioClub) datosNuevos += 1;
 
   const descartar = (etiqueta) => (x, motivo) => ctx.reporte.descarto(AGENTE, `${etiqueta} de ${j.nombre}`, `formato inválido (${motivo})`);
   const historial = await agregar(ctx, j, {
@@ -240,6 +278,11 @@ export async function correr(ctx, slug) {
   const guardadas = new Set(j.historialClubes);
   j.historialClubes = historial.lista.filter((h, _, todos) => h.temporada || !todos.some((o) => o.temporada && normal(o.club) === normal(h.club) && !(guardadas.has(h) && guardadas.has(o))));
   if (!j.clubId && await clubDelHistorial(ctx, j)) datosNuevos += 1;
+  else if (j.clubId && !cambioClub) {
+    const h = clubMasReciente(ctx, j, fechaDe);
+    const valor = h && { nombre: h.club, pais: h.pais, zonaHoraria: ZONA_DE_PAIS[h.pais] ?? null };
+    if (h && await cambiarClub(ctx, j, { valor, fuente: h.fuente, confianza: 'media' }, async (url) => url, fechaDe)) datosNuevos += 1;
+  }
   const redes = await agregar(ctx, j, {
     actual: j.redes,
     nuevos: validos(respuesta.redes, esquemaRed, descartar('red')),

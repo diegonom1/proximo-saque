@@ -697,6 +697,61 @@ describe('búsqueda hecha por el código', () => {
   });
 });
 
+describe('club: si las fuentes se contradicen gana la más reciente', () => {
+  const RENUEVA = 'https://www.malpensanews.it/2026/03/futuro-biancorosso-melanie-parra-rinnova/950077/';
+  const BERGAMO = 'https://www.bergamonews.it/saluta-stigrot-arriva-melanie-parra';
+  const VIEJA = 'https://www.ejemplo.it/2026/02/melanie-parra-bergamo-interessa/';
+  const RESULTADOS = [
+    { url: RENUEVA, titulo: 'Melanie Parra rinnova con la UYBA', contenido: 'Melanie Parra resta a Busto Arsizio' },
+    { url: BERGAMO, titulo: 'Arriva Melanie Parra', contenido: 'ChorusLife Volley Bergamo ha la sua nuova schiacciatrice: Melanie Parra', fecha: '2026-11-03' },
+    { url: VIEJA, titulo: 'Melanie Parra piace a Bergamo', contenido: 'Melanie Parra e Bergamo' },
+  ];
+  const BERGAMO_CLUB = { nombre: 'ChorusLife Volley Bergamo', liga: 'Serie A1 femminile', pais: 'Italia', ciudad: 'Bergamo', zonaHoraria: 'Europe/Rome' };
+  const correrMelanie = async (respuesta) => {
+    // Solo le toca a ella en la rotación.
+    await cambiar('estado-agentes.json', (e) => {
+      for (const s of ['uxue-guereca', 'samantha-bricio', 'sofia-maldonado', 'grecia-castro', 'argentina-ung', 'marian-ovalle', 'arleth-marquez', 'jocelyn-urias', 'joseline-landeros', 'aitana-tanguma', 'paola-rivera', 'paulett-munoz', 'aime-topete', 'karina-flores', 'ximena-solar']) e.revisado[`perfil:${s}`] = '2026-11-01';
+    });
+    await cambiar('jugadoras.json', (js) => { js.find((j) => j.slug === 'melanie-parra').fuentes.clubId = RENUEVA; });
+    const buscador = { investigar: async () => ({ resultados: RESULTADOS }), resumen: async () => ({ proveedor: 'Tavily', corrida: 0, mes: 0, limite: 800 }), usarPrevios: () => {} };
+    const llamar = llamarCon({ '02-perfil': (clave) => (clave === 'melanie-parra' ? { slug: clave, ...respuesta } : undefined) });
+    return correr({ dirDatos: dir, dirFotos: fotos, llamar, buscador, verificar: async () => null, ahora: AHORA });
+  };
+  const club = (valor, fuente) => ({ club: { valor, fuente, confianza: 'alta', motivo: null } });
+
+  it('un club con una fuente más reciente que la del actual se propone', async () => {
+    const r = await correrMelanie(club(BERGAMO_CLUB, BERGAMO));
+    expect((await jugadora('melanie-parra')).clubId).toBe('choruslife-volley-bergamo');
+    expect(r.cuerpoPr).toContain('UYBA Volley Busto Arsizio → ChorusLife Volley Bergamo');
+  });
+  it('uno con una fuente más vieja que la del actual se descarta', async () => {
+    const r = await correrMelanie(club(BERGAMO_CLUB, VIEJA));
+    expect((await jugadora('melanie-parra')).clubId).toBe('uyba');
+    expect(r.resumen).toContain('es más reciente (2026-03)');
+  });
+  it('aunque Gemini repita el club de siempre, el historial de la temporada con una fuente más reciente lo cambia', async () => {
+    const r = await correrMelanie({
+      ...club({ nombre: 'UYBA Volley Busto Arsizio', pais: 'Italia' }, RENUEVA),
+      historialClubes: [{ club: 'ChorusLife Volley Bergamo', pais: 'Italia', temporada: '2026-27', fuente: BERGAMO }],
+    });
+    expect((await jugadora('melanie-parra')).clubId).toBe('choruslife-volley-bergamo');
+    expect(r.cuerpoPr).toContain('UYBA Volley Busto Arsizio → ChorusLife Volley Bergamo');
+  });
+  it('si la del historial es más vieja, se queda en su club', async () => {
+    await correrMelanie({ historialClubes: [{ club: 'ChorusLife Volley Bergamo', pais: 'Italia', temporada: '2026-27', fuente: VIEJA }] });
+    expect((await jugadora('melanie-parra')).clubId).toBe('uyba');
+  });
+  it('Gemini recibe la fecha de cada resultado', async () => {
+    const llamadas = [];
+    await cambiar('estado-agentes.json', () => {});
+    const buscador = { investigar: async () => ({ resultados: RESULTADOS }), resumen: async () => ({ proveedor: 'Tavily', corrida: 0, mes: 0, limite: 800 }), usarPrevios: () => {} };
+    const llamar = async (a) => { llamadas.push(a); return { texto: JSON.stringify(a.agente === '02-perfil' ? { slug: a.clave } : VACIAS[a.agente] instanceof Function ? VACIAS[a.agente](a.clave) : VACIAS[a.agente]), fuentes: [], modelo: 'prueba' }; };
+    await correr({ dirDatos: dir, dirFotos: fotos, llamar, buscador, verificar: async () => null, ahora: AHORA });
+    const m = JSON.parse(llamadas.find((l) => l.agente === '02-perfil').mensaje);
+    expect(m.resultadosBusqueda.find((x) => x.url === BERGAMO).fecha).toBe('2026-11-03');
+  });
+});
+
 describe('radar de fichajes', () => {
   const NOTA = 'https://volleynews.it/uyba-separazione-melanie-parra';
   const nota = (extra = {}) => ({ url: NOTA, titulo: 'UYBA, ufficiale la separazione con Melanie Parra', contenido: 'Le strade di UYBA e Melanie Parra si separano.', fecha: '2026-11-03', ...extra });

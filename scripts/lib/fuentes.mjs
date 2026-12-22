@@ -63,6 +63,31 @@ export function dominio(url) {
   }
 }
 
+const MESES_URL = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+// Fecha de publicación que trae la URL de una nota: /2026/11/24/, /2026-11-24-, /2026/aug/31/ o
+// solo /2026/03/ (entonces "2026-03", que se compara bien con "2026-11-24"). Sin fecha, null.
+export function fechaDeUrl(url) {
+  if (!urlValida(url)) return null;
+  const ruta = new URL(url).pathname.toLowerCase();
+  const dos = (n) => String(n).padStart(2, '0');
+  const completa = /(?:^|\/)(20\d{2})[/-](\d{1,2}|[a-z]{3})[/-](\d{1,2})(?=[/-]|$)/.exec(ruta);
+  if (completa) {
+    const mes = /^\d+$/.test(completa[2]) ? Number(completa[2]) : MESES_URL.indexOf(completa[2]) + 1;
+    const dia = Number(completa[3]);
+    if (mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31) return `${completa[1]}-${dos(mes)}-${dos(dia)}`;
+  }
+  const mes = /(?:^|\/)(20\d{2})\/(\d{1,2})\//.exec(ruta);
+  return mes && Number(mes[2]) >= 1 && Number(mes[2]) <= 12 ? `${mes[1]}-${dos(mes[2])}` : null;
+}
+
+// Compara dos fechas de publicación (AAAA-MM-DD o AAAA-MM): >0 si `a` es más reciente.
+// Si una es solo el mes de la otra ("2026-11" y "2026-11-24") no se sabe cuál va antes: 0.
+export function compararFechas(a, b) {
+  if (!a || !b || a.startsWith(b) || b.startsWith(a)) return 0;
+  return a < b ? -1 : 1;
+}
+
 export const REDES_SOCIALES = ['instagram.com', 'linkedin.com', 'x.com', 'twitter.com', 'facebook.com', 'tiktok.com', 'threads.com', 'threads.net'];
 
 export const esDominio = (url, lista) => {

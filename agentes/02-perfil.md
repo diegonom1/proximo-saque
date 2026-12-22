@@ -15,7 +15,7 @@ Completar y verificar la ficha de una seleccionada: datos básicos, club actual,
 1. Empieza por Volleybox: `site:volleybox.net "<nombre>"`. Su ficha suele traer fecha de nacimiento, estatura, posición, nacionalidad e historial de clubes por temporada.
 2. Luego fichas oficiales: rosters de Volleyball World (Mundial, Liga de Naciones), boletines de NORCECA, la liga y el club actual.
 3. Prensa reconocida para lugar de origen, fichajes y logros.
-4. Club actual: busca el anuncio de fichaje o la plantilla del club para la temporada en curso (por ejemplo, `"<nombre>" voleibol fichaje 2026`, `"<nombre>" <club> 2026-27`). Si el club que encuentras no es el que tiene el sitio, repórtalo en `club` con su fuente: el programa lo manda a revisión.
+4. Club actual: busca el anuncio de fichaje o la plantilla del club para la temporada en curso (por ejemplo, `"<nombre>" voleibol fichaje 2026`, `"<nombre>" <club> 2026-27`). Si el club que encuentras no es el que tiene el sitio, repórtalo en `club` con su fuente: el programa lo manda a revisión. Si las fuentes se contradicen sobre el club, gana la de fecha de publicación más reciente, aunque sean más las que dicen otra cosa: la prensa repite una renovación por meses después de que la jugadora se fue. Pon también en `historialClubes` el club que diga cada fuente de esta temporada, con su fuente: el programa compara las fechas.
 
 ## Campos
 

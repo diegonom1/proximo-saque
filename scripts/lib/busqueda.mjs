@@ -2,7 +2,7 @@
 // Tavily: 1 crédito por búsqueda básica y 1 por cada 5 páginas extraídas con éxito.
 
 import { normalizar } from './evidencia.mjs';
-import { REDES_SOCIALES, esDominio, esVideoSuelto, filasDePagina, fuenteAdmisible, urlValida } from './fuentes.mjs';
+import { REDES_SOCIALES, esDominio, esVideoSuelto, fechaDeUrl, filasDePagina, fuenteAdmisible, urlValida } from './fuentes.mjs';
 
 const API = 'https://api.tavily.com';
 const MAX_PAGINAS = 5; // una sola extracción: 1 crédito
@@ -34,9 +34,17 @@ function sinCuota(mensaje) {
 const recortar = (texto) => (texto ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_FRAGMENTO);
 // Tavily da la fecha en formatos distintos ("2026-11-24", "Mon, 24 Nov 2026 10:00:00 GMT").
 export function fechaPublicada(valor) {
+  if (/^\d{4}-\d{2}(-\d{2})?$/.test(valor ?? '')) return valor; // ya viene en nuestro formato
   const ms = Date.parse(valor ?? '');
   return Number.isNaN(ms) ? null : new Date(ms).toISOString().slice(0, 10);
 }
+
+// La fecha de publicación va con el resultado solo si se conoce: la del buscador o, si no, la de la URL.
+// Con ella Gemini y el código deciden qué fuente es más reciente cuando se contradicen.
+const conFecha = (resultado, publicada) => {
+  const fecha = fechaPublicada(publicada) ?? fechaDeUrl(resultado.url);
+  return fecha ? { ...resultado, fecha } : resultado;
+};
 
 // Los saltos de línea se conservan: separan las filas de un calendario.
 const textoDePagina = (texto) => (texto ?? '').replace(/[^\S\n]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
@@ -88,6 +96,7 @@ export function crearBuscadorTavily({ clave, fetch: pedir = globalThis.fetch, li
       query: texto,
       search_depth: 'basic',
       max_results: max,
+      include_published_date: true,
       ...(dominios.length ? { include_domains: dominios } : { exclude_domains: EXCLUIDOS }),
     });
     guardadas.set(clave2, results);
@@ -135,7 +144,7 @@ export function crearBuscadorTavily({ clave, fetch: pedir = globalThis.fetch, li
     for (const consulta of consultas) {
       for (const r of await buscar(consulta)) {
         const id = normalizarUrl(r.url);
-        if (id && !esDominio(r.url, REDES_SOCIALES) && !esVideoSuelto(r.url) && !porUrl.has(id)) porUrl.set(id, { url: r.url, titulo: r.title ?? null, contenido: recortar(r.content) });
+        if (id && !esDominio(r.url, REDES_SOCIALES) && !esVideoSuelto(r.url) && !porUrl.has(id)) porUrl.set(id, conFecha({ url: r.url, titulo: r.title ?? null, contenido: recortar(r.content) }, r.published_date));
       }
     }
     const fijas = paginas.filter(urlValida);
@@ -147,7 +156,7 @@ export function crearBuscadorTavily({ clave, fetch: pedir = globalThis.fetch, li
       const id = normalizarUrl(url);
       const extra = filas ? await filasDe(url, filas) : [];
       const contenido = [...extra, textoDePagina(extraidas.get(id)?.raw_content)].filter(Boolean).join('\n').slice(0, MAX_PAGINA);
-      if (id && contenido) porUrl.set(id, { url, titulo: porUrl.get(id)?.titulo ?? null, contenido });
+      if (id && contenido) porUrl.set(id, conFecha({ url, titulo: porUrl.get(id)?.titulo ?? null, contenido }, porUrl.get(id)?.fecha));
     }
     return { resultados: [...porUrl.values()] };
   }

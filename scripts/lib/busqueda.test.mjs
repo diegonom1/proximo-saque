@@ -239,3 +239,19 @@ describe('noticias del radar', () => {
     expect(r).toEqual([{ url: 'https://a.mx/nota', titulo: 'A', contenido: 'x', fecha: null }]);
   });
 });
+
+describe('fecha de publicación en los resultados', () => {
+  it('la pide en cada búsqueda y la pasa con el resultado; si no viene, usa la de la URL', async () => {
+    const pedir = api({
+      resultados: [
+        { url: 'https://a.mx/nota', title: 'A', content: 'x', published_date: '2026-11-24' },
+        { url: 'https://b.it/2026/03/renueva/', title: 'B', content: 'y' },
+        { url: 'https://c.mx/sin-fecha', title: 'C', content: 'z' },
+      ],
+      extraidos: [],
+    });
+    const { resultados } = await buscador(pedir).investigar({ consultas: [{ texto: 'x' }], mejores: 0 });
+    expect(cuerpos(pedir, '/search')[0].include_published_date).toBe(true);
+    expect(resultados.map((r) => r.fecha)).toEqual(['2026-11-24', '2026-03', undefined]);
+  });
+});

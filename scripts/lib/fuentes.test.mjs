@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { crearVerificador, dominio, fuenteAdmisible } from './fuentes.mjs';
+import { crearVerificador, dominio, fechaDeUrl, fuenteAdmisible } from './fuentes.mjs';
 import { readFileSync } from 'node:fs';
 import { esListado, esVideoSuelto, filasDeAtributos, filasDeDatos, fuenteAdmisible as admisible, textoDePagina } from './fuentes.mjs';
 
@@ -145,5 +145,24 @@ describe('fuenteAdmisible', () => {
     const v = crearVerificador({ red: false });
     expect(await v('https://www.instagram.com/x', [{ uri: 'https://www.instagram.com/x', titulo: null }])).toBeNull();
     expect(await v('https://cbv.com.br/', [{ uri: 'https://cbv.com.br/x', titulo: null }])).toBeNull();
+  });
+});
+
+describe('fechaDeUrl', () => {
+  it('lee la fecha de la ruta de una nota', () => {
+    expect(fechaDeUrl('https://www.bergamonews.it/2026/11/24/saluta-stigrot-arriva-melanie-parra/939761')).toBe('2026-11-24');
+    expect(fechaDeUrl('https://diario.mx/deportes/2026/aug/31/voleibolista-juarense.html')).toBe('2026-08-31');
+    expect(fechaDeUrl('https://a.mx/2026-11-24-nota')).toBe('2026-11-24');
+  });
+  it('con solo año y mes se queda en el mes, que se compara bien', () => {
+    const marzo = fechaDeUrl('https://www.malpensanews.it/2026/03/futuro-biancorosso/950077/');
+    expect(marzo).toBe('2026-03');
+    expect(marzo < '2026-11-24').toBe(true);
+  });
+  it('sin fecha en la ruta, null; un número cualquiera no es fecha', () => {
+    expect(fechaDeUrl('https://www.volleynews.it/uyba-ufficiale-la-separazione/')).toBeNull();
+    expect(fechaDeUrl('https://women.volleybox.net/es/arleth-marquez-p100594')).toBeNull();
+    expect(fechaDeUrl('https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario')).toBeNull();
+    expect(fechaDeUrl('https://a.mx/2026/13/40/x')).toBeNull();
   });
 });
