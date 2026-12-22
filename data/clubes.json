@@ -194,7 +194,41 @@
     "ciudad": "Río de Janeiro",
     "zona": "America/Sao_Paulo",
     "volleybox": {
-      "url": "https://women.volleybox.net/joseline-landeros-p13898",
+      "url": null,
+      "widgetId": null
+    },
+    "sitio": null,
+    "calendarioUrl": null
+  },
+  "choruslife-volley-bergamo": {
+    "nombre": "ChorusLife Volley Bergamo",
+    "alias": [
+      "Volley Bergamo 1991",
+      "ChorusLife Bergamo",
+      "Bergamo"
+    ],
+    "ligaId": "serie-a1-it",
+    "pais": "Italia",
+    "ciudad": "Bergamo",
+    "zona": "Europe/Rome",
+    "volleybox": {
+      "url": null,
+      "widgetId": null
+    },
+    "sitio": "https://www.volleybergamo1991.it/",
+    "calendarioUrl": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario"
+  },
+  "gigantes-aguascalientes": {
+    "nombre": "Gigantes de Aguascalientes",
+    "alias": [
+      "Gigantes"
+    ],
+    "ligaId": "lvp-mx",
+    "pais": "México",
+    "ciudad": "Aguascalientes",
+    "zona": "America/Mexico_City",
+    "volleybox": {
+      "url": null,
       "widgetId": null
     },
     "sitio": null,

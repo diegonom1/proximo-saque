@@ -413,6 +413,15 @@ describe('perfiles', () => {
     expect((await jugadora('uxue-guereca')).clubId).toBe('sesi-bauru');
     expect(r.cuerpoPr).toContain('LOVB Miami → Sesi Vôlei Bauru');
   });
+  it('la posición solo cambia con una lista oficial de la Selección', async () => {
+    const r = await ejecutar(perfil('uxue-guereca', { posicion: dato('Central') }));
+    expect((await jugadora('uxue-guereca')).posicion).toBe('Atacante');
+    expect(r.resumen).toContain('no es una lista oficial');
+  });
+  it('con una lista oficial la posición sí cambia', async () => {
+    await ejecutar(perfil('uxue-guereca', { posicion: dato('Central', 'https://www.fivb.com/x') }));
+    expect((await jugadora('uxue-guereca')).posicion).toBe('Central');
+  });
   it('un club con confianza baja va a dudas', async () => {
     const r = await ejecutar(perfil('uxue-guereca', { club: { ...dato({ nombre: 'Sesi Bauru' }), confianza: 'baja' } }));
     expect((await jugadora('uxue-guereca')).clubId).toBe('lovb-miami');

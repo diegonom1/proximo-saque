@@ -25,7 +25,7 @@ Completar y verificar la ficha de una seleccionada: datos básicos, club actual,
 | `fechaNacimiento` | `AAAA-MM-DD` | Si solo encuentras el año, `null` y el año en `motivo` |
 | `origen` | `{ "ciudad", "estado", "pais" }` | Dónde nació. `estado` es el estado de la República; si nació fuera de México, `estado: null` y el país |
 | `estaturaCm` | Número entero | Si la fuente da pies y pulgadas, conviértelo y dilo en `motivo` |
-| `posicion` | `Acomodadora`, `Opuesta`, `Atacante`, `Central` o `Líbero` | La de su última lista con la Selección |
+| `posicion` | `Acomodadora`, `Opuesta`, `Atacante`, `Central` o `Líbero` | La de su última lista con la Selección. Solo cuenta una lista oficial (FMVB, NORCECA, FIVB/Volleyball World, Panam Sports, Centro Caribe Sports); la plantilla de un club no |
 | `club` | `{ "nombre", "liga", "pais", "ciudad", "zonaHoraria", "desde", "sitio", "volleybox" }` | Club de la temporada en curso. `desde`: temporada (`"2026-27"`) o fecha del anuncio. `sitio` y `volleybox`: URL oficial del club y su página en Volleybox, si aparecen |
 | `historialClubes` | Lista de `{ "club", "pais", "temporada", "fuente" }` | Del más reciente al más antiguo; temporadas como `"2025-26"` |
 | `redes` | Lista de `{ "red", "url", "fuente" }` | `red`: `instagram`, `tiktok`, `x`, `facebook` o `youtube`. Solo cuentas enlazadas desde su club, la liga, la federación o Volleybox, o con la insignia de verificación de la plataforma. Si dudas, no la pongas |

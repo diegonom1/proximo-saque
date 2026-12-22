@@ -385,8 +385,14 @@
       "pais": "México"
     },
     "estaturaCm": 180,
-    "clubId": "avarca-de-menorca",
+    "clubId": "gigantes-aguascalientes",
     "historialClubes": [
+      {
+        "club": "Gigantes de Aguascalientes",
+        "pais": "México",
+        "temporada": "2027",
+        "fuente": "https://www.agssports.com/2026/12/grecia-castro-gigantes-aguascalientes-lvp"
+      },
       {
         "club": "Tijuca Tênis Clube",
         "pais": "Brasil",
@@ -422,12 +428,6 @@
         "pais": "Brasil",
         "temporada": "2022-23",
         "fuente": "https://women.volleybox.net/grecia-castro-p23459"
-      },
-      {
-        "club": "Avarca de Menorca",
-        "pais": "España",
-        "temporada": "2025-26",
-        "fuente": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca"
       }
     ],
     "redes": [],
@@ -483,7 +483,7 @@
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/158792",
       "origen": "https://guasave.gob.mx/s/noticias/grecia-castro-tiene-el-saque-listo-para-crecer-en-italia-suena-con-ser-olimpica/",
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/158792",
-      "clubId": "https://deportesmenorca.com/2024/05/10/grecia-castro-nueva-incorporacion-para-el-avarca-menorca"
+      "clubId": "https://www.agssports.com/2026/12/grecia-castro-gigantes-aguascalientes-lvp"
     },
     "revisado": "2026-12-07"
   },
@@ -627,12 +627,6 @@
         "fuente": "https://diario.mx/deportes/2026/aug/31/voleibolista-juarense-acuerda-con-el-ok-formis-para-la-temporada-2026-2027-1136031.html"
       },
       {
-        "club": "Sonder Rosario",
-        "pais": "Argentina",
-        "temporada": null,
-        "fuente": "https://diario.mx/deportes/2026/aug/31/voleibolista-juarense-acuerda-con-el-ok-formis-para-la-temporada-2026-2027-1136031.html"
-      },
-      {
         "club": "Texas at El Paso (UTEP)",
         "pais": "Estados Unidos",
         "temporada": "2022-23",
@@ -643,12 +637,6 @@
         "pais": "Estados Unidos",
         "temporada": "2021",
         "fuente": "https://nmmiathletics.com/sports/wvball/2021-22/releases/20211201jf6ft4"
-      },
-      {
-        "club": "University of Texas, El Paso",
-        "pais": "USA",
-        "temporada": "2024-25",
-        "fuente": "https://women.volleybox.net/texas-at-el-paso-univ-t5282"
       },
       {
         "club": "Club Sonder",
@@ -778,11 +766,6 @@
         "texto": "Participación en los Juegos Centroamericanos y del Caribe Santo Domingo 2026",
         "anio": 2026,
         "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
-      },
-      {
-        "texto": "Participación en Juegos Centroamericanos y del Caribe Santo Domingo 2026",
-        "anio": 2026,
-        "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Final%20Report%20-%20CACG%202026/Volleyball%20Final%20Report%20-%20CACG%202026%20(1).pdf"
       }
     ],
     "fotos": {
@@ -878,36 +861,6 @@
         "pais": "Estados Unidos",
         "temporada": "2015-19",
         "fuente": "https://wsucougars.com/sports/womens-volleyball/roster/jocelyn-urias/8261"
-      },
-      {
-        "club": "CSM Lugoj",
-        "pais": "Rumania",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "CSM Trgoviște",
-        "pais": "Rumania",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Haro Rioja Vóley",
-        "pais": "España",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Washington State University",
-        "pais": "Estados Unidos",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
-      },
-      {
-        "club": "Baja California",
-        "pais": "México",
-        "temporada": null,
-        "fuente": "https://www.itatiaia.com.br/esportes/volei/mackenzie-anuncia-contratacao-da-capita-da-selecao-mexicana-para-a-temporada-2026-27"
       }
     ],
     "redes": [],
@@ -1012,7 +965,7 @@
         "club": "Tijuca Tênis Clube",
         "pais": "Brasil",
         "temporada": "2026-27",
-        "fuente": "https://women.volleybox.net/joseline-landeros-p13898"
+        "fuente": "https://webvolei.com.br/tijuca-anuncia-primeiros-reforcos-para-a-disputa-da-superliga-b/"
       },
       {
         "club": "Absheron",
@@ -1034,9 +987,9 @@
         "fuente": "https://norceca.info/?p=14671"
       },
       {
-        "texto": "Participación en NORCECA Final Four",
-        "anio": 2024,
-        "fuente": "https://women.volleybox.net/tr/joseline-landeros-p13898/awards"
+        "texto": "Mejor recepción del Final Four NORCECA 2022",
+        "anio": 2022,
+        "fuente": "https://norceca.info/argentina-ung-named-mvp-at-norceca-womens-final-four/"
       },
       {
         "texto": "Medalla de oro en el Final Four NORCECA 2026",
@@ -1073,7 +1026,7 @@
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/158795",
       "estaturaCm": "https://women.volleybox.net/joseline-landeros-p13898",
       "origen": "https://www.elhorizonte.mx/deportes/regia-joseline-landeros-es-campeona-en-voleibol-azerbaiyan/4532445935",
-      "clubId": "https://women.volleybox.net/joseline-landeros-p13898"
+      "clubId": "https://webvolei.com.br/tijuca-anuncia-primeiros-reforcos-para-a-disputa-da-superliga-b/"
     },
     "revisado": "2026-12-21"
   },
@@ -1082,7 +1035,7 @@
     "nombre": "Aitana Tanguma",
     "nombreCompleto": "Aitana Rettke Tanguma",
     "estado": "activa",
-    "posicion": "Atacante",
+    "posicion": "Central",
     "numero": 13,
     "capitana": false,
     "fechaNacimiento": "2008-03-10",
@@ -1098,12 +1051,6 @@
         "club": "UDEM",
         "pais": "México",
         "temporada": "2025-26",
-        "fuente": "https://women.volleybox.net/udem-t12132"
-      },
-      {
-        "club": "UDEM",
-        "pais": "México",
-        "temporada": "2024-25",
         "fuente": "https://women.volleybox.net/udem-t12132"
       }
     ],
@@ -1128,7 +1075,7 @@
     },
     "fuentes": {
       "numero": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
-      "posicion": "https://women.volleybox.net/udem-t12132",
+      "posicion": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",
       "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/207585",
@@ -1423,8 +1370,14 @@
       "pais": "México"
     },
     "estaturaCm": 192,
-    "clubId": null,
+    "clubId": "gigantes-aguascalientes",
     "historialClubes": [
+      {
+        "club": "Gigantes de Aguascalientes",
+        "pais": "México",
+        "temporada": "2027",
+        "fuente": "https://www.agssports.com/2026/12/gigantes-de-aguascalientes-angel-flores"
+      },
       {
         "club": "CSM București",
         "pais": "Rumania",
@@ -1500,7 +1453,8 @@
       "nombreCompleto": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
-      "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330"
+      "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
+      "clubId": "https://www.agssports.com/2026/12/gigantes-de-aguascalientes-angel-flores"
     },
     "revisado": "2026-11-30"
   },
@@ -1519,8 +1473,14 @@
       "pais": "México"
     },
     "estaturaCm": 178,
-    "clubId": "uyba",
+    "clubId": "choruslife-volley-bergamo",
     "historialClubes": [
+      {
+        "club": "ChorusLife Volley Bergamo",
+        "pais": "Italia",
+        "temporada": "2026-27",
+        "fuente": "https://www.bergamonews.it/2026/11/24/saluta-stigrot-arriva-melanie-parra-choruslife-volley-bergamo-ha-la-sua-nuova-schiacciatrice/939761"
+      },
       {
         "club": "UYBA Volley Busto Arsizio",
         "pais": "Italia",
@@ -1595,7 +1555,7 @@
       "numero": "https://norceca.net/2026%20Competition%20&%20Activities/Final%20Six/Women/Calendar/P2%20Match%203.pdf",
       "posicion": "https://norceca.net/2026%20Competition%20&%20Activities/Final%20Six/Women/Calendar/P2%20Match%203.pdf",
       "origen": "https://volleybusto.com/melanie-parra-fuego-nuevo-per-la-uyba/",
-      "clubId": "https://www.malpensanews.it/2026/03/futuro-biancorosso-valeria-battista-rinnova-con-la-uyba/950077/?output=pdf"
+      "clubId": "https://www.bergamonews.it/2026/11/24/saluta-stigrot-arriva-melanie-parra-choruslife-volley-bergamo-ha-la-sua-nuova-schiacciatrice/939761"
     },
     "revisado": "2026-11-06"
   },
