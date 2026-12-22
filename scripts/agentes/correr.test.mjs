@@ -752,6 +752,89 @@ describe('club: si las fuentes se contradicen gana la más reciente', () => {
   });
 });
 
+describe('cambio de club claro: directo en main', () => {
+  const LEGA = 'https://www.legavolleyfemminile.it/news/ufficiale-melanie-parra-choruslife-volley-bergamo';
+  const PRENSA_IT = 'https://www.bergamonews.it/2026/11/03/arriva-melanie-parra/1';
+  const TEXTO = 'Ufficiale: Melanie Parra è una nuova giocatrice della ChorusLife Volley Bergamo. Indosserà la maglia numero 23.';
+  const BERGAMO = { nombre: 'ChorusLife Volley Bergamo', liga: 'Serie A1 femminile', pais: 'Italia', ciudad: 'Bergamo', zonaHoraria: 'Europe/Rome' };
+  const resultado = (url, extra = {}) => ({ url, titulo: 'Melanie Parra a Bergamo', contenido: TEXTO, fecha: '2026-11-03', ...extra });
+  // El radar la encuentra; el perfil recibe `resultados` y Gemini reporta el club con `fuente`.
+  const correrCambio = async ({ resultados, fuente = resultados[0].url, opciones = {}, club = BERGAMO } = {}) => {
+    const buscador = {
+      noticias: async ({ texto }) => (texto.includes('Melanie Parra') ? [{ url: fuente, titulo: 'Ufficiale Melanie Parra', contenido: TEXTO, fecha: '2026-11-03' }] : []),
+      investigar: async () => ({ resultados }),
+      resumen: async () => ({ proveedor: 'Tavily', corrida: 0, mes: 0, limite: 800 }),
+      usarPrevios: () => {},
+    };
+    const llamar = llamarCon({ '02-perfil': (clave) => (clave === 'melanie-parra' ? { slug: clave, club: { valor: club, fuente, confianza: 'alta', motivo: null } } : undefined) });
+    const r = await correr({ dirDatos: dir, dirFotos: fotos, llamar, buscador, verificar: async () => null, ahora: AHORA, ...opciones });
+    return { r, llamar };
+  };
+
+  it('un anuncio de la liga de los últimos 30 días se aplica en main, sin PR, y busca los partidos del club nuevo', async () => {
+    const { r, llamar } = await correrCambio({ resultados: [resultado(LEGA)] });
+    const j = await jugadora('melanie-parra');
+    expect(j.clubId).toBe('choruslife-volley-bergamo');
+    expect(j.fuentes.clubId).toBe(LEGA);
+    expect(j.historialClubes[0]).toEqual({ club: 'ChorusLife Volley Bergamo', pais: 'Italia', temporada: '2026-27', fuente: LEGA });
+    expect((await leer('estado-agentes.json')).propuestas).toEqual([]);
+    expect(r.cambiosDirectos).toEqual([{ slug: 'melanie-parra', nombre: 'Melanie Parra', antes: 'UYBA Volley Busto Arsizio', despues: 'ChorusLife Volley Bergamo', fuente: LEGA, fecha: '2026-11-03' }]);
+    expect(llamar.llamadas.some((l) => l.agente === '03-partidos-club' && l.clave === 'choruslife-volley-bergamo')).toBe(true);
+    expect(r.resumen).toContain('Cambio de club aplicado directo en main');
+  });
+  it('va a la copia de main sin lo que espera en el PR', async () => {
+    const aprobados = await mkdtemp(join(tmpdir(), 'aprobados-'));
+    await cp(dir, aprobados, { recursive: true });
+    // En la rama del PR, Uxue tiene una estatura que todavía no se aprueba.
+    await cambiar('jugadoras.json', (js) => { js.find((j) => j.slug === 'uxue-guereca').estaturaCm = 183; });
+    await correrCambio({ resultados: [resultado(LEGA)], opciones: { dirAprobados: aprobados } });
+    const main = JSON.parse(await readFile(join(aprobados, 'jugadoras.json'), 'utf8'));
+    expect(main.find((j) => j.slug === 'melanie-parra').clubId).toBe('choruslife-volley-bergamo');
+    expect(main.find((j) => j.slug === 'uxue-guereca').estaturaCm).toBeNull();
+    expect(JSON.parse(await readFile(join(aprobados, 'clubes.json'), 'utf8'))['choruslife-volley-bergamo']).toMatchObject({ ligaId: 'serie-a1-it', zona: 'Europe/Rome' });
+    await rm(aprobados, { recursive: true, force: true });
+  });
+  it('una nota de prensa va al PR', async () => {
+    const { r } = await correrCambio({ resultados: [resultado(PRENSA_IT)] });
+    expect(r.cambiosDirectos).toEqual([]);
+    expect(r.cuerpoPr).toContain('UYBA Volley Busto Arsizio → ChorusLife Volley Bergamo');
+    expect(r.resumen).toContain('la fuente no es del club, la liga ni la federación');
+  });
+  it('un anuncio de hace más de 30 días va al PR', async () => {
+    const { r } = await correrCambio({ resultados: [resultado(LEGA, { fecha: '2026-09-20' })] });
+    expect(r.cambiosDirectos).toEqual([]);
+    expect(r.resumen).toContain('hace más de 30 días');
+  });
+  it('sin fecha conocida va al PR', async () => {
+    const { r } = await correrCambio({ resultados: [resultado(LEGA, { fecha: undefined })] });
+    expect(r.cambiosDirectos).toEqual([]);
+    expect(r.resumen).toContain('no se sabe la fecha');
+  });
+  it('si el texto no nombra al club nuevo va al PR', async () => {
+    const { r } = await correrCambio({ resultados: [resultado(LEGA, { contenido: 'Ufficiale: Melanie Parra lascia la UYBA.' })] });
+    expect(r.cambiosDirectos).toEqual([]);
+    expect(r.resumen).toContain('no nombra a la jugadora y al club nuevo');
+  });
+  it('si manual.json fija su club, no se toca', async () => {
+    await cambiar('manual.json', (m) => { m.jugadoras = { 'melanie-parra': { clubId: 'uyba' } }; });
+    const { r } = await correrCambio({ resultados: [resultado(LEGA)] });
+    expect(r.cambiosDirectos).toEqual([]);
+    expect((await jugadora('melanie-parra')).clubId).toBe('uyba');
+  });
+  it('el jueves también se aplica, y los partidos del club nuevo se buscan con el rango completo', async () => {
+    const { r, llamar } = await correrCambio({ resultados: [resultado(LEGA)], opciones: { soloVerificar: true } });
+    expect(r.cambiosDirectos).toHaveLength(1);
+    const partidosBergamo = llamar.llamadas.find((l) => l.agente === '03-partidos-club' && l.clave === 'choruslife-volley-bergamo');
+    expect(JSON.parse(partidosBergamo.mensaje).hasta).toBe('2026-12-20');
+  });
+  it('el jueves, uno que no es claro no toca nada y se revisa el lunes', async () => {
+    const { r } = await correrCambio({ resultados: [resultado(PRENSA_IT)], opciones: { soloVerificar: true } });
+    expect((await jugadora('melanie-parra')).clubId).toBe('uyba');
+    expect((await leer('estado-agentes.json')).propuestas).toEqual([]);
+    expect(r.resumen).toContain('se revisa el lunes');
+  });
+});
+
 describe('radar de fichajes', () => {
   const NOTA = 'https://volleynews.it/uyba-separazione-melanie-parra';
   const nota = (extra = {}) => ({ url: NOTA, titulo: 'UYBA, ufficiale la separazione con Melanie Parra', contenido: 'Le strade di UYBA e Melanie Parra si separano.', fecha: '2026-11-03', ...extra });
@@ -815,10 +898,13 @@ describe('radar de fichajes', () => {
     expect(b.consultas.find((c) => c.texto.includes('Sofía Maldonado')).texto).toContain('contratada');
     expect(b.consultas.find((c) => c.texto.includes('Grecia Castro')).texto).toContain('fichaje');
   });
-  it('el jueves no toca el PR: deja su perfil primero para el lunes', async () => {
+  it('el jueves revisa su club, pero no toca el PR: su perfil completo queda primero para el lunes', async () => {
     const { r, perfiles } = await correrRadar(buscadorRadar({ 'Melanie Parra': [nota()] }), { soloVerificar: true });
-    expect(perfiles).not.toContain('melanie-parra');
-    expect((await leer('estado-agentes.json')).pendientes).toEqual([{ agente: '02-perfil', clave: 'melanie-parra' }]);
+    expect(perfiles).toEqual(['melanie-parra']);
+    const estado = await leer('estado-agentes.json');
+    expect(estado.pendientes).toEqual([{ agente: '02-perfil', clave: 'melanie-parra' }]);
+    expect(estado.propuestas).toEqual([]);
+    expect(estado.revisado['perfil:melanie-parra']).toBeUndefined();
     expect(r.resumen).toContain('Melanie Parra');
   });
   it('sin créditos deja de buscar y la corrida sigue', async () => {

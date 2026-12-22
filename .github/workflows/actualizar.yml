@@ -1,5 +1,6 @@
 # Lunes: corrida completa de los agentes; guarda lo directo en main, deja lo demás en el PR de revisión y publica.
-# Jueves: solo vuelve a verificar los partidos de los próximos 4 días.
+# Jueves: solo vuelve a verificar los partidos de los próximos 4 días y aplica cambios de club claros.
+# Los dos días corre el radar de fichajes y abren un issue si un cambio de club se aplicó directo.
 name: Actualizar datos
 
 on:
@@ -89,6 +90,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      # Un cambio de club claro va directo: correr.mjs lo dejó en la copia de lo aprobado, sin lo del PR.
       - name: Guardar directo en main
         run: |
           cp data/*.json "$RUNNER_TEMP/resultado/"
@@ -97,11 +99,23 @@ jobs:
           for archivo in partidos rankings seleccion estado-agentes; do
             cp "$RUNNER_TEMP/resultado/$archivo.json" data/
           done
+          for archivo in jugadoras clubes ligas; do
+            cp "$RUNNER_TEMP/aprobados/$archivo.json" data/
+          done
           git add data
           if ! git diff --cached --quiet; then
-            git commit -m 'Actualiza partidos, rankings y Selección'
+            mensaje='Actualiza partidos, rankings y Selección'
+            if [ -f cambios-club.json ]; then
+              mensaje="Cambio de club de $(jq -r 'map(.nombre) | join(", ")' cambios-club.json); actualiza partidos, rankings y Selección"
+            fi
+            git commit -m "$mensaje"
             git push origin main || { git pull --rebase origin main && git push origin main; }
           fi
+
+      # Si falla no detiene la corrida: el cambio también queda en el resumen.
+      - name: Avisar de cambios de club en un issue
+        continue-on-error: true
+        run: node scripts/agentes/issue-cambios-club.mjs
 
       - name: Preparar lo que va al PR
         if: env.SOLO_VERIFICAR != 'true'

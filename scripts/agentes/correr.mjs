@@ -21,6 +21,7 @@ import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sumarDias } from './comun.mjs';
+import { ARCHIVO_CAMBIOS } from './issue-cambios-club.mjs';
 import { ARCHIVO_AVISOS } from './issue-temporadas.mjs';
 import * as partidos from './partidos.mjs';
 import * as perfil from './perfil.mjs';
@@ -109,6 +110,7 @@ function ejecutorDe(ctx, maximo, reporte) {
     estado.llamadas += 1;
     const respaldo = structuredClone(ctx.datos);
     const altas = [...ctx.altas];
+    const directos = [...ctx.cambiosDirectos];
     const marca = reporte.marca();
     try {
       await MODULOS[agente].correr(ctx, clave);
@@ -119,6 +121,7 @@ function ejecutorDe(ctx, maximo, reporte) {
       // Sin datos a medias: todo lo que hizo esta tarea se deshace.
       ctx.datos = respaldo;
       ctx.altas = altas;
+      ctx.cambiosDirectos = directos;
       delete ctx.nuevos[clave ?? 'seleccion'];
       reporte.volver(marca);
       reporte.fallo(agente, `${clave ? `${clave}: ` : ''}${error.message.split('\n')[0]}`);
@@ -223,6 +226,27 @@ async function escribir(dir, datos, crudos, seco) {
   return cambiados;
 }
 
+// Un cambio de club claro va directo a main: se copia a lo aprobado (sin lo que espera en el PR) y el club
+// nuevo queda aprobado para buscar sus partidos en esta misma corrida. Devuelve los clubes nuevos.
+function aplicarCambiosDirectos(ctx, aprobados) {
+  const nuevos = [];
+  for (const c of ctx.cambiosDirectos) {
+    if (c.aplicado) continue;
+    c.aplicado = true;
+    const j = aprobados.jugadoras.find((x) => x.slug === c.slug);
+    const club = ctx.datos.clubes[c.clubId];
+    if (!aprobados.clubes[c.clubId]) aprobados.clubes[c.clubId] = structuredClone(club);
+    if (club.ligaId && !aprobados.ligas[club.ligaId]) aprobados.ligas[club.ligaId] = structuredClone(ctx.datos.ligas[club.ligaId]);
+    j.clubId = c.clubId;
+    j.fuentes = { ...j.fuentes, clubId: c.fuente };
+    j.revisado = ctx.hoy;
+    if (!j.historialClubes.some((h) => h.club === c.historial.club && h.temporada === c.historial.temporada)) j.historialClubes.unshift(c.historial);
+    ctx.aprobados.clubes.add(c.clubId);
+    nuevos.push(c.clubId);
+  }
+  return nuevos;
+}
+
 // Lo que se guarda directo tiene que funcionar con lo que ya está aprobado en main.
 function validarContraAprobados(datos, aprobados) {
   validarDatos({ ...aprobados, partidos: datos.partidos, seleccion: datos.seleccion, rankings: datos.rankings });
@@ -239,7 +263,7 @@ export async function correr({
   const aprobados = { clubes: new Set(Object.keys(archivosAprobados.clubes)), jugadoras: new Set(archivosAprobados.jugadoras.map((j) => j.slug)) };
   const diagnostico = [];
   const comparacion = [];
-  const ctx = { diagnostico, comparacion, datos, manual, llamar, verificar, buscador, leerPagina, descargar, comprobarUrl, ahora, hoy, diasAdelante: soloVerificar ? diasVerificar : diasAdelante, diasVerificar, soloVerificar, reporte, aprobados, altas: [], nuevos: {}, torneosDetectados: [], avisosTemporada: [] };
+  const ctx = { diagnostico, comparacion, datos, manual, llamar, verificar, buscador, leerPagina, descargar, comprobarUrl, ahora, hoy, diasAdelante: soloVerificar ? diasVerificar : diasAdelante, diasVerificar, soloVerificar, reporte, aprobados, altas: [], cambiosDirectos: [], nuevos: {}, torneosDetectados: [], avisosTemporada: [] };
   if (!soloVerificar) {
     atenderPr(ctx.datos.estado, prEstado, hoy);
     // Con el PR abierto, una `propuesta` todavía no está aprobada.
@@ -261,10 +285,19 @@ export async function correr({
     if (seleccion.juegaPronto(ctx.datos, ahora, hastaVerificar)) await ejecutar(seleccion.AGENTE);
     for (const club of partidos.clubesPorVerificar(ctx.datos, aprobados.clubes, ahora, hastaVerificar)) await ejecutar(partidos.AGENTE, club);
   }
-  // Radar de fichajes: quien sale en una nota de fichaje reciente se revisa en esta corrida.
-  // El jueves no se toca el PR: su perfil va primero el lunes.
+  // Radar de fichajes: quien sale en una nota de fichaje reciente se revisa en esta corrida. El jueves no
+  // se toca el PR: solo puede aplicar un cambio de club claro, y su perfil completo va primero el lunes.
   const porRadar = llamar ? await radar.revisar(ctx) : [];
-  if (!soloVerificar) for (const slug of porRadar) await ejecutar(perfil.AGENTE, slug);
+  for (const slug of porRadar) await ejecutar(perfil.AGENTE, slug);
+  // Los partidos del club nuevo se buscan en esta misma corrida, con el rango completo aunque sea jueves:
+  // no tiene nada guardado.
+  const buscarPartidosDe = async (clubes) => {
+    const rango = ctx.diasAdelante;
+    ctx.diasAdelante = diasAdelante;
+    for (const club of clubes) await ejecutar(partidos.AGENTE, club);
+    ctx.diasAdelante = rango;
+  };
+  await buscarPartidosDe(aplicarCambiosDirectos(ctx, archivosAprobados));
   if (llamar && soloVerificar) {
     for (const club of partidos.clubesSinPartidos(ctx.datos, aprobados.clubes, ahora)) await ejecutar(partidos.AGENTE, club);
   }
@@ -276,6 +309,7 @@ export async function correr({
     await ejecutar(plantel.AGENTE);
     for (const clave of plantel.listasPorRevisar(ctx.datos, hoy)) await ejecutar(plantel.AGENTE, clave);
     for (const slug of perfil.porRevisar(ctx.datos.jugadoras, ctx.altas, ctx.datos.estado.revisado)) await ejecutar(perfil.AGENTE, slug);
+    aplicarCambiosDirectos(ctx, archivosAprobados); // sus partidos van en la vuelta de abajo
     for (const club of partidos.clubesPorRevisar(ctx.datos, aprobados.clubes)) await ejecutar(partidos.AGENTE, club);
   }
 
@@ -299,6 +333,10 @@ export async function correr({
   ctx.datos.estado.pendientes = soloVerificar ? [...previos, ...delRadar] : pendientes;
 
   const cambiados = await escribir(dirDatos, ctx.datos, crudos, seco);
+  // Con DIR_APROBADOS aparte (la rama del PR), main recibe el cambio de club por su cuenta: el workflow copia de ahí.
+  if (!seco && ctx.cambiosDirectos.length && dirAprobados !== dirDatos) {
+    for (const k of ['jugadoras', 'clubes', 'ligas']) await writeFile(join(dirAprobados, ARCHIVOS[k]), aJSON(archivosAprobados[k]));
+  }
   if (!seco) {
     for (const slug of ctx.altas) {
       const carpeta = join(dirFotos, 'jugadoras', slug);
@@ -318,6 +356,7 @@ export async function correr({
     resumen: reporte.resumen({ modo, llamadas: estado.llamadas, maximo: maxLlamadas, pendientes, busqueda }),
     cuerpoPr: reporte.cuerpoPr(ctx.datos.estado.propuestas),
     avisosTemporada: ctx.avisosTemporada,
+    cambiosDirectos: ctx.cambiosDirectos.map(({ slug, nombre, antes, despues, fuente, fecha }) => ({ slug, nombre, antes, despues, fuente, fecha })),
     hayPr: ctx.datos.estado.propuestas.length > 0 || cambiados.some((a) => ARCHIVOS_PR.includes(a)),
   };
 }
@@ -392,6 +431,10 @@ async function main() {
   if (!seco && r.avisosTemporada.length) {
     await writeFile(archivoAvisos, r.avisosTemporada.map(({ texto, fuente }) => `- ${texto}${fuente ? ` ([calendario](${fuente}))` : ''}`).join('\n'));
   }
+  // Lo lee issue-cambios-club.mjs (y el workflow, para el mensaje del commit). Sin cambios no queda archivo.
+  const archivoCambios = join(RAIZ, ARCHIVO_CAMBIOS);
+  await rm(archivoCambios, { force: true });
+  if (!seco && r.cambiosDirectos.length) await writeFile(archivoCambios, JSON.stringify(r.cambiosDirectos, null, 2));
   if (r.hayPr) console.log(`\n${r.cuerpoPr}`);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, r.resumen);
 }

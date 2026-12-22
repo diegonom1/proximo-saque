@@ -86,7 +86,7 @@ export function planPartidos(ctx, club, liga, guardados = []) {
 }
 
 // Sitios de liga que no salen de data/ligas.json. Sin sitio confiable queda Volleybox.
-const SITIOS_LIGA = { 'ligue-a-fr': ['lnv.fr'], 'superliga-cn': ['volleychina.org'] };
+export const SITIOS_LIGA = { 'ligue-a-fr': ['lnv.fr'], 'superliga-cn': ['volleychina.org'] };
 
 // Quién puede cambiar la fecha u hora de un partido que ya existe: la liga, el club o Volleybox.
 export const dominiosConfiables = (club, liga, ligaId) => [

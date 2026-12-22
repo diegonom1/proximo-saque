@@ -32,10 +32,14 @@ const datos = validarDatos({
 });
 
 export const { jugadoras, clubes, ligas, seleccion, torneos, rankings } = datos;
-export const { actualizado, partidos, estados } = datos.partidos;
+export const { actualizado, estados } = datos.partidos;
 
 // Plantilla visible: `propuesta` espera aprobación y `exseleccionada` ya no genera página.
 export const activas = jugadoras.filter((j) => j.estado === 'activa');
+
+// Cuando una seleccionada cambia de club, los partidos de su club anterior siguen en partidos.json hasta
+// que pasan. Sin nadie de la plantilla no se muestran en ningún lado: ni el hero ni el botón flotante.
+export const partidos = datos.partidos.partidos.filter((p) => p.tipo === 'seleccion' || activas.some((j) => j.clubId && j.clubId === p.clubId));
 
 // Partidos de una jugadora: los de su club y los de la Selección a los que fue convocada.
 export const partidosDe = (slug: string) => partidos.filter((p) => jugadorasDe(p).some((j) => j.slug === slug));

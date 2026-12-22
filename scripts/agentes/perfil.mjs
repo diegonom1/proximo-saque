@@ -1,12 +1,13 @@
 // Agente 02: ficha de una jugadora.
 
 import { z } from 'zod';
-import { planPerfil } from './busquedas.mjs';
-import { confianza, consultar, proponer, textoN, validos } from './comun.mjs';
+import { SITIOS_LIGA, planPerfil } from './busquedas.mjs';
+import { confianza, consultar, proponer, sumarDias, textoN, validos } from './comun.mjs';
+import { OFICIALES } from './plantel.mjs';
 import { normalizarUrl } from '../lib/busqueda.mjs';
-import { compararFechas, esListado, fechaDeUrl } from '../lib/fuentes.mjs';
+import { compararFechas, dominio, esDominio, esListado, fechaDeUrl } from '../lib/fuentes.mjs';
 import { normal } from '../lib/fusion.mjs';
-import { slugDe } from '../lib/nombres.mjs';
+import { mencionaA, slugDe } from '../lib/nombres.mjs';
 import { zonaValida } from '../lib/tiempo.mjs';
 
 export const AGENTE = '02-perfil';
@@ -85,7 +86,60 @@ function crearClub(ctx, valor) {
   return id;
 }
 
-async function cambiarClub(ctx, j, c, verificar, fechaDe = fechaDeUrl) {
+// Federaciones y ligas de cada país: un anuncio suyo vale como comunicado. La prensa y Volleybox, no.
+const OFICIALES_PAIS = {
+  Italia: ['federvolley.it', 'legavolleyfemminile.it'], Brasil: ['cbv.com.br'], Francia: ['ffvolley.org', 'lnv.fr'], España: ['rfevb.com'],
+  Perú: ['fpv.org.pe'], México: ['fmvb.org'], 'Estados Unidos': ['usavolleyball.org', 'lovb.com'], China: ['volleychina.org'],
+  Eslovenia: ['odbojka.si'], Polonia: ['pzps.pl'], Turquía: ['tvf.org.tr'], Rumania: ['frvolei.ro'], Portugal: ['fpvoleibol.pt'],
+};
+export const DIAS_CAMBIO_DIRECTO = 30;
+
+// Quién puede anunciar el cambio: el club de antes o el nuevo (con el sitio que tenemos en clubes.json,
+// no el que diga Gemini), la liga de cualquiera de los dos o la federación.
+function dominiosDelCambio(ctx, j, id, valor) {
+  const { clubes, ligas } = ctx.datos;
+  const clubesDelCambio = [clubes[j.clubId], clubes[id]].filter(Boolean);
+  const ligasDelCambio = [...clubesDelCambio.map((c) => c.ligaId), buscarLiga(ligas, valor.liga)].filter(Boolean);
+  return [
+    ...OFICIALES,
+    ...clubesDelCambio.map((c) => c.sitio),
+    ...ligasDelCambio.map((l) => ligas[l]?.calendarioOficialUrl),
+  ].map((u) => (u?.includes('/') ? dominio(u) : u)).filter(Boolean)
+    .concat(ligasDelCambio.flatMap((l) => SITIOS_LIGA[l] ?? []))
+    .concat([valor.pais, ...clubesDelCambio.map((c) => c.pais)].flatMap((p) => OFICIALES_PAIS[p] ?? []));
+}
+
+// Un cambio claro se aplica directo en main, sin esperar el PR: lo anuncia el club, la liga o la
+// federación, la nota es de los últimos 30 días y su texto nombra a la jugadora y al club nuevo.
+// Si no, sigue yendo al PR. Devuelve el motivo por el que no es directo, o null si lo es.
+function motivoNoDirecto(ctx, j, { id, valor, fuente, fecha, texto }) {
+  if (!ctx.aprobados?.jugadoras.has(j.slug)) return 'todavía no está aprobada en main';
+  if (ctx.manual?.jugadoras?.[j.slug]?.clubId !== undefined) return 'manual.json fija su club';
+  if (!esDominio(fuente, dominiosDelCambio(ctx, j, id, valor))) return 'la fuente no es del club, la liga ni la federación';
+  if (!fecha || fecha.length !== 10) return 'no se sabe la fecha de la nota';
+  if (fecha < sumarDias(ctx.hoy, -DIAS_CAMBIO_DIRECTO)) return `la nota es de hace más de ${DIAS_CAMBIO_DIRECTO} días`;
+  if (!texto) return 'no hay texto de la fuente para comprobarlo';
+  const pagina = { url: fuente, titulo: '', contenido: texto };
+  const nombres = [valor.nombre, ...(id ? ctx.datos.clubes[id].alias : [])].map(normal);
+  if (!mencionaA(pagina, j.nombre) || !nombres.some((n) => normal(texto).includes(n))) return 'el texto no nombra a la jugadora y al club nuevo';
+  const rechazo = ctx.datos.estado.rechazos.find((r) => r.clave === `club:${j.slug}:${normal(valor.nombre)}`);
+  if (rechazo && rechazo.evidencias.includes(fuente)) return 'se rechazó en un PR con esta misma fuente';
+  return null;
+}
+
+function aplicarDirecto(ctx, j, { id, valor, fuente, fecha, antes }) {
+  const clubId = id ?? crearClub(ctx, valor);
+  j.clubId = clubId;
+  j.fuentes.clubId = fuente;
+  j.revisado = ctx.hoy;
+  const temporada = temporadaActual(ctx.hoy);
+  const entrada = { club: ctx.datos.clubes[clubId].nombre, pais: valor.pais ?? ctx.datos.clubes[clubId].pais, temporada, fuente };
+  if (!j.historialClubes.some((h) => normal(h.club) === normal(entrada.club) && h.temporada === temporada)) j.historialClubes.unshift(entrada);
+  ctx.cambiosDirectos.push({ slug: j.slug, nombre: j.nombre, antes, despues: entrada.club, clubId, fuente, fecha, historial: entrada });
+  ctx.reporte.encontro(AGENTE, `Cambio de club aplicado directo en main: ${j.nombre}: ${antes} → ${entrada.club} (${fecha}, ${fuente})`);
+}
+
+async function cambiarClub(ctx, j, c, verificar, fechaDe = fechaDeUrl, textoDe = () => null) {
   if (!c?.valor) return false;
   const r = esquemaClub.safeParse(c.valor);
   const fuente = await verificar(c.fuente);
@@ -112,6 +166,18 @@ async function cambiarClub(ctx, j, c, verificar, fechaDe = fechaDeUrl) {
     return false;
   }
   const antes = j.clubId ? ctx.datos.clubes[j.clubId]?.nombre : 'sin club';
+  const cambio = { id, valor, fuente, fecha: nueva, texto: textoDe(fuente), antes };
+  const motivo = motivoNoDirecto(ctx, j, cambio);
+  if (!motivo) {
+    aplicarDirecto(ctx, j, cambio);
+    return true;
+  }
+  // El jueves no se toca el PR: lo que no es directo se revisa completo el lunes.
+  if (ctx.soloVerificar) {
+    ctx.reporte.porRevisar(AGENTE, `${j.nombre}: ${antes} → ${valor.nombre} no se aplicó directo (${motivo}); se revisa el lunes (${fuente})`);
+    return false;
+  }
+  if (!motivo.startsWith('todavía')) ctx.reporte.encontro(AGENTE, `${j.nombre}: ${antes} → ${valor.nombre} va al PR (${motivo})`);
   if (!proponer(ctx, AGENTE, { clave: `club:${j.slug}:${normal(valor.nombre)}`, seccion: 'Cambios de club', texto: `${j.nombre}: ${antes} → ${valor.nombre}`, fuente })) return false;
   j.clubId = id ?? crearClub(ctx, valor);
   j.fuentes.clubId = fuente;
@@ -238,9 +304,17 @@ export async function correr(ctx, slug) {
   // La fecha de publicación que dio el buscador; si no, la de la URL.
   const fechas = new Map(resultados.filter((r) => r.fecha).map((r) => [normalizarUrl(r.url), r.fecha]));
   const fechaDe = (url) => fechas.get(normalizarUrl(url)) ?? fechaDeUrl(url);
+  const textos = new Map(resultados.map((r) => [normalizarUrl(r.url), `${r.titulo ?? ''}\n${r.contenido ?? ''}`]));
+  const textoDe = (url) => textos.get(normalizarUrl(url)) ?? null;
   // Una búsqueda, un filtro o una lista de jugadoras no es su ficha, aunque la nombre.
   const verificar = async (url) => (esListado(url) ? null : verificarFuente(url));
   if (respuesta.slug !== slug) throw new Error(`la respuesta es de ${respuesta.slug}, no de ${slug}`);
+  // El jueves solo cuenta un cambio de club claro, que va directo a main; lo demás espera al lunes.
+  // No cambia `revisado`: el lunes su perfil se revisa completo.
+  if (ctx.soloVerificar) {
+    await cambiarClub(ctx, j, respuesta.club, verificar, fechaDe, textoDe);
+    return;
+  }
 
   let datosNuevos = 0;
   for (const [nombre, validar] of Object.entries(VALIDADORES)) {
@@ -260,7 +334,7 @@ export async function correr(ctx, slug) {
     j.fuentes[nombre] = fuente;
     datosNuevos += 1;
   }
-  const cambioClub = await cambiarClub(ctx, j, respuesta.club, verificar, fechaDe);
+  const cambioClub = await cambiarClub(ctx, j, respuesta.club, verificar, fechaDe, textoDe);
   if (cambioClub) datosNuevos += 1;
 
   const descartar = (etiqueta) => (x, motivo) => ctx.reporte.descarto(AGENTE, `${etiqueta} de ${j.nombre}`, `formato inválido (${motivo})`);
@@ -281,7 +355,7 @@ export async function correr(ctx, slug) {
   else if (j.clubId && !cambioClub) {
     const h = clubMasReciente(ctx, j, fechaDe);
     const valor = h && { nombre: h.club, pais: h.pais, zonaHoraria: ZONA_DE_PAIS[h.pais] ?? null };
-    if (h && await cambiarClub(ctx, j, { valor, fuente: h.fuente, confianza: 'media' }, async (url) => url, fechaDe)) datosNuevos += 1;
+    if (h && await cambiarClub(ctx, j, { valor, fuente: h.fuente, confianza: 'media' }, async (url) => url, fechaDe, textoDe)) datosNuevos += 1;
   }
   const redes = await agregar(ctx, j, {
     actual: j.redes,
