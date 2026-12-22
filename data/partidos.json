@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T15:03:00-06:00",
+  "actualizado": "2026-12-21T21:27:00-06:00",
   "partidos": [
     {
       "id": "club-lovb-miami-2026-12-22",
@@ -18,6 +18,26 @@
       "convocadas": null,
       "transmision": [],
       "fuente": "https://www.lovb.com/news/lovb-pro-announces-202627-schedule",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
+      "id": "club-choruslife-volley-bergamo-2026-12-23",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2026-12-23T20:00:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "Numia Vero Volley Milano",
+      "visitante": "ChorusLife Volley Bergamo",
+      "nuestro": "visita",
+      "competencia": "Coppa Italia A1 · 1a Giornata - Quarti",
+      "sede": "Allianz Cloud - Milano",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -42,6 +62,26 @@
       "origen": "ia"
     },
     {
+      "id": "club-choruslife-volley-bergamo-2026-12-26",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2026-12-26T20:00:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "ChorusLife Volley Bergamo",
+      "visitante": "Laica Cioccolato Uyba",
+      "nuestro": "local",
+      "competencia": "Serie A1 femminile · 3a Giornata - Ritorno",
+      "sede": "Choruslife Arena - Bergamo",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
       "id": "club-nancy-2026-12-30",
       "tipo": "club",
       "clubId": "nancy",
@@ -56,7 +96,13 @@
       "competencia": "Ligue A Féminine · 15e journée",
       "sede": "Vandœuvre-lès-Nancy",
       "convocadas": null,
-      "transmision": [],
+      "transmision": [
+        {
+          "nombre": "Sport en France",
+          "url": "http://www.sportenfrance.com/competitions/saforelle-power-6",
+          "fuente": "https://spikelive.fr/ligue/laf/calendrier"
+        }
+      ],
       "fuente": "https://spikelive.fr/ligue/laf/calendrier",
       "confianza": "alta",
       "origen": "ia"
@@ -73,7 +119,7 @@
       "local": "上海光明优倍",
       "visitante": "Beijing Arctic Ocean",
       "nuestro": "visita",
-      "competencia": "中国女子排球超级联赛 · 常规赛",
+      "competencia": "中国女子排球超级联赛 · Regular Season",
       "sede": "Shanghái",
       "convocadas": null,
       "transmision": [],
@@ -93,7 +139,7 @@
       "local": "Beijing Arctic Ocean",
       "visitante": "江苏中天钢铁",
       "nuestro": "local",
-      "competencia": "中国女子排球超级联赛 · 常规赛",
+      "competencia": "中国女子排球超级联赛 · Regular Season",
       "sede": "北京越野光彩体育馆",
       "convocadas": null,
       "transmision": [],
@@ -122,6 +168,26 @@
       "origen": "ia"
     },
     {
+      "id": "club-choruslife-volley-bergamo-2027-01-06",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2027-01-06T18:00:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "Numia Vero Volley Milano",
+      "visitante": "ChorusLife Volley Bergamo",
+      "nuestro": "visita",
+      "competencia": "Serie A1 femminile · 4a Giornata - Ritorno",
+      "sede": "Allianz Cloud - Milano",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
       "id": "club-lovb-miami-2027-01-06",
       "tipo": "club",
       "clubId": "lovb-miami",
@@ -137,7 +203,7 @@
       "sede": "Watsco Arena",
       "convocadas": null,
       "transmision": [],
-      "fuente": "https://www.lovb.com/news/lovb-pro-announces-202627-schedule",
+      "fuente": "https://www.lovb.com/news/lovb-miami-announces-2027-inaugural-season-schedule-",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -153,7 +219,7 @@
       "local": "山东日照钢铁",
       "visitante": "Beijing Arctic Ocean",
       "nuestro": "visita",
-      "competencia": "中国女子排球超级联赛 · 常规赛",
+      "competencia": "中国女子排球超级联赛 · Regular Season",
       "sede": "Rizhao",
       "convocadas": null,
       "transmision": [],
@@ -218,6 +284,26 @@
       "convocadas": null,
       "transmision": [],
       "fuente": "https://ozs-web.dataproject.com/CompetitionMatches.aspx?ID=146&PID=219",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
+      "id": "club-choruslife-volley-bergamo-2027-01-10",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2027-01-10T17:00:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "ChorusLife Volley Bergamo",
+      "visitante": "Omag Consolini Volley 1907",
+      "nuestro": "local",
+      "competencia": "Serie A1 femminile · 5a Giornata - Ritorno",
+      "sede": "Pala Facchetti - Treviglio",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -302,6 +388,26 @@
       "origen": "ia"
     },
     {
+      "id": "club-choruslife-volley-bergamo-2027-01-16",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2027-01-16T20:30:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "Savino Del Bene Scandicci",
+      "visitante": "ChorusLife Volley Bergamo",
+      "nuestro": "visita",
+      "competencia": "Serie A1 femminile · 6a Giornata - Ritorno",
+      "sede": "Pala BigMat - Firenze",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
       "id": "club-uyba-2027-01-17",
       "tipo": "club",
       "clubId": "uyba",
@@ -358,6 +464,26 @@
       "convocadas": null,
       "transmision": [],
       "fuente": "https://spikelive.fr/ligue/laf/calendrier",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
+      "id": "club-choruslife-volley-bergamo-2027-01-22",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2027-01-22T20:30:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "ChorusLife Volley Bergamo",
+      "visitante": "Banca Valsabbina Millenium Brescia",
+      "nuestro": "local",
+      "competencia": "Serie A1 femminile · 7a Giornata - Ritorno",
+      "sede": "Choruslife Arena - Bergamo",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -462,6 +588,26 @@
       "origen": "ia"
     },
     {
+      "id": "club-choruslife-volley-bergamo-2027-01-31",
+      "tipo": "club",
+      "clubId": "choruslife-volley-bergamo",
+      "torneoId": null,
+      "ligaId": "serie-a1-it",
+      "inicio": "2027-01-31T16:00:00+01:00",
+      "zonaSede": "Europe/Rome",
+      "horaConfirmada": true,
+      "local": "Granda Volley Cuneo",
+      "visitante": "ChorusLife Volley Bergamo",
+      "nuestro": "visita",
+      "competencia": "Serie A1 femminile · 8a Giornata - Ritorno",
+      "sede": "Palazzo Dello Sport - Cuneo",
+      "convocadas": null,
+      "transmision": [],
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
+      "confianza": "alta",
+      "origen": "ia"
+    },
+    {
       "id": "club-uyba-2027-01-31",
       "tipo": "club",
       "clubId": "uyba",
@@ -489,8 +635,8 @@
       "revisado": "2026-12-07"
     },
     "usmp": {
-      "texto": "La liga se encuentra en desarrollo con la Primera Etapa de la temporada 2025/2026 concluida según los registros de diciembre de 2026.",
-      "fuente": "https://fpv.org.pe/calendar/fecha-9-primera-etapa-25-26",
+      "texto": "La Liga Peruana de Vóley Betsson 2026/27 se encuentra en desarrollo; tras la jornada del 20 de diciembre de 2026, no se han publicado los horarios oficiales de los próximos encuentros para la Universidad San Martín de Porres en el sitio web de la FPV.",
+      "fuente": "https://fpv.org.pe/tag/asociacion-deportiva-universidad-san-martin-de-porres-voleibol",
       "revisado": "2026-12-21"
     },
     "beijing": {
@@ -499,18 +645,18 @@
       "revisado": "2026-11-26"
     },
     "sesi-bauru": {
-      "texto": "La temporada de la Superliga Brasileira 2026/27 está en curso, pero el calendario oficial disponible no detalla partidos específicos del Sesi Vôlei Bauru para el periodo del 17 al 21 de diciembre de 2026; la tabla de la CBV muestra enfrentamientos pendientes sin fecha ni hora confirmada para esas fechas.",
-      "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
-      "revisado": "2026-12-17"
+      "texto": "La Superliga Femenina 2026/2027 se encuentra en desarrollo, con partidos disputados hasta mediados de diciembre de 2026.",
+      "fuente": "https://cbv.com.br/noticias/volei-de-quadra/2026-12-07/classicos-nacionais-movimentam-a-oitava-rodada-da-superliga-feminina",
+      "revisado": "2026-12-21"
     },
     "tigres-uanl": {
-      "texto": "Tournament in progress.",
-      "fuente": "https://women.volleybox.net/tigres-uanl-t6380",
-      "revisado": "2026-12-17"
+      "texto": "La información disponible en fuentes oficiales de voleibol de sala (Volleybox) solo muestra resultados históricos de partidos ya disputados de la temporada 2026/27. No existe un calendario oficial de encuentros futuros programados en el rango solicitado.",
+      "fuente": "https://volleybox.net/it/tigres-uanl-t2386/matches",
+      "revisado": "2026-12-21"
     },
     "guerreras-puebla": {
-      "texto": "La temporada inicia el 17 de enero de 2027 según el calendario anunciado para la liga.",
-      "fuente": "https://www.telediario.mx/deportes/guerreras-puebla-debutara-2026-liga-femenil-voleibol",
+      "texto": "La temporada oficial vigente (2026/27) aún no ha iniciado su calendario de partidos según las fuentes disponibles.",
+      "fuente": "https://women.volleybox.net/guerreras-de-puebla-t43415/tournaments",
       "revisado": "2026-12-21"
     },
     "avarca-de-menorca": {
@@ -519,18 +665,23 @@
       "revisado": "2026-11-23"
     },
     "mackenzie": {
-      "texto": "La Superliga Feminina 26/27 se encuentra actualmente en curso; tras 10 jornadas disputadas (hasta el 15 de diciembre de 2026), no se reportan partidos programados para el club en el rango solicitado en los resultados de búsqueda disponibles.",
-      "fuente": "https://cbv.com.br/noticias/volei-de-quadra/2026-12-17/sesc-rj-flamengo-e-o-unico-invicto-apos-10-rodadas-na-superliga-feminina-26-27",
+      "texto": "La temporada de la Superliga Feminina 26/27 está en curso; el último partido oficial registrado para Batavo Mackenzie fue el 15 de diciembre de 2026 (Rodada 10). No se encontraron partidos programados en las fuentes consultadas para el periodo del 21 de diciembre de 2026 al 4 de febrero de 2027.",
+      "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
       "revisado": "2026-12-21"
     },
     "tijuca-tenis-clube": {
-      "texto": "La temporada 2026/27 de la Superliga B está programada, pero no presenta fechas ni horarios definidos para los encuentros en los sitios oficiales de referencia.",
+      "texto": "La temporada de la Superliga B 2026/27 está activa, pero no se han publicado fechas u horas confirmadas para los encuentros del Tijuca Tênis Clube en los calendarios oficiales o fuentes de resultados disponibles para el periodo solicitado.",
       "fuente": "https://women.volleybox.net/es/women-brazilian-superliga-b-2026-27-g522",
       "revisado": "2026-12-21"
     },
     "ok-formis": {
-      "texto": "Liga en curso (regular season).",
+      "texto": "Liga en curso",
       "fuente": "https://women.volleybox.net/es/ok-formis-t6677",
+      "revisado": "2026-12-21"
+    },
+    "gigantes-aguascalientes": {
+      "texto": "La temporada 2026 de la Liga de Voleibol Profesional de México (LVP MX) concluyó en abril de 2026 y no se ha anunciado el inicio de la temporada 2027.",
+      "fuente": "https://women.volleybox.net/pt/women-lvpmx-2025-26-g473",
       "revisado": "2026-12-21"
     }
   }
