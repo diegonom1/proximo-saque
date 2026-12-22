@@ -1317,9 +1317,9 @@
         "fuente": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/2025/players/173469"
       },
       {
-        "texto": "Bronce en los Juegos Panamericanos Santiago 2023",
-        "anio": 2023,
-        "fuente": "https://norceca.info/wp-content/uploads/2023/09/Bulletin-No-4-Womens-Pan-American-Games-Santiago-2023.pdf"
+        "texto": "Mejor anotadora de la Copa Panamericana U23",
+        "anio": 2025,
+        "fuente": "https://women.volleybox.net/women-pan-american-cup-u23-2025-o39389/best_players"
       },
       {
         "texto": "Juegos Centroamericanos y del Caribe Santo Domingo 2026",
@@ -1353,7 +1353,7 @@
       "origen": "https://meridiano.mx/wp-content/uploads/2024/05/DEPORTES-8.pdf",
       "clubId": "https://www.vnvb.fr/equipe-pro/"
     },
-    "revisado": "2026-11-30"
+    "revisado": "2026-12-21"
   },
   {
     "slug": "karina-flores",
@@ -1369,7 +1369,7 @@
       "estado": "Sonora",
       "pais": "México"
     },
-    "estaturaCm": 192,
+    "estaturaCm": 196,
     "clubId": "gigantes-aguascalientes",
     "historialClubes": [
       {
@@ -1453,10 +1453,10 @@
       "nombreCompleto": "https://norceca.info/wp-content/uploads/2026/02/BOLETIN-2-2026-NORCECA-Womens-Final-Four.pdf",
       "perfil": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
       "fechaNacimiento": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
-      "estaturaCm": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/players/144330",
+      "estaturaCm": "https://women.volleybox.net/karina-flores-p12276",
       "clubId": "https://www.agssports.com/2026/12/gigantes-de-aguascalientes-angel-flores"
     },
-    "revisado": "2026-11-30"
+    "revisado": "2026-12-21"
   },
   {
     "slug": "melanie-parra",
@@ -1510,6 +1510,12 @@
         "pais": "México",
         "temporada": null,
         "fuente": "https://texaslonghorns.com/sports/womens-volleyball/roster/parra-melanie/10548"
+      },
+      {
+        "club": "Eurotek Laica UYBA Busto Arsizio",
+        "pais": "Italia",
+        "temporada": "2025-26",
+        "fuente": "https://www.oggisportnotizie.it/2026/11/serie-a1-busto-arsizio-saluta-melanie-parra-e-accoglie-adelina-ungureanu"
       }
     ],
     "redes": [
@@ -1534,6 +1540,26 @@
         "texto": "Campeonato Mundial 2025 con México",
         "anio": 2025,
         "fuente": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/2025/players/158791"
+      },
+      {
+        "texto": "Mejor Servidora Big 12 Conference",
+        "anio": 2025,
+        "fuente": "https://women.volleybox.net/melanie-parra-p14788/awards"
+      },
+      {
+        "texto": "Mejor Anotadora Big 12 Conference",
+        "anio": 2025,
+        "fuente": "https://women.volleybox.net/melanie-parra-p14788/awards"
+      },
+      {
+        "texto": "Campeona NORCECA Pan American Cup Final Six",
+        "anio": 2025,
+        "fuente": "https://women.volleybox.net/melanie-parra-p14788/indoor_tournaments"
+      },
+      {
+        "texto": "Mejor Atacante Big 12 Conference",
+        "anio": 2021,
+        "fuente": "https://women.volleybox.net/melanie-parra-p14788/awards"
       }
     ],
     "fotos": {
@@ -1557,7 +1583,7 @@
       "origen": "https://volleybusto.com/melanie-parra-fuego-nuevo-per-la-uyba/",
       "clubId": "https://www.bergamonews.it/2026/11/24/saluta-stigrot-arriva-melanie-parra-choruslife-volley-bergamo-ha-la-sua-nuova-schiacciatrice/939761"
     },
-    "revisado": "2026-11-06"
+    "revisado": "2026-12-21"
   },
   {
     "slug": "ximena-solar",
@@ -1587,6 +1613,36 @@
         "pais": "México",
         "temporada": null,
         "fuente": null
+      },
+      {
+        "club": "Anáhuac Xalapa",
+        "pais": "México",
+        "temporada": "2025-26",
+        "fuente": "https://www.anahuac.mx/veracruz/deportes/ximena-cruz-solar-va-por-un-lugar-en-la-seleccion-nacional-de-voleibol"
+      },
+      {
+        "club": "ITESM Monterrey",
+        "pais": "México",
+        "temporada": "2024-25",
+        "fuente": "https://women.volleybox.net/itesm-monterrey-t12136"
+      },
+      {
+        "club": "ITESM Monterrey",
+        "pais": "México",
+        "temporada": "2023-24",
+        "fuente": "https://women.volleybox.net/itesm-monterrey-t12136"
+      },
+      {
+        "club": "ITESM Monterrey",
+        "pais": "México",
+        "temporada": "2022-23",
+        "fuente": "https://women.volleybox.net/itesm-monterrey-t12136"
+      },
+      {
+        "club": "Cafeteras",
+        "pais": "México",
+        "temporada": "2019-20",
+        "fuente": "https://women.volleybox.net/sr/maria-solar-p30131/indoor_tournaments"
       }
     ],
     "redes": [],
@@ -1600,6 +1656,11 @@
         "texto": "Juegos Centroamericanos y del Caribe Santo Domingo 2026",
         "anio": 2026,
         "fuente": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Volleyball/Women%20CACGRD2026/Calendar/P3%20Match%2020.pdf"
+      },
+      {
+        "texto": "Tercer lugar nacional en la Conferencia CONADEIP",
+        "anio": 2026,
+        "fuente": "https://www.anahuac.mx/veracruz/deportes/ximena-cruz-solar-va-por-un-lugar-en-la-seleccion-nacional-de-voleibol"
       }
     ],
     "fotos": {
@@ -1622,6 +1683,6 @@
       "posicion": "https://norceca.net/2026%20Competition%20&%20Activities/CACGRD-2026/Volleyball/Women%20CACGRD2026/Calendar/P3%20Match%2020.pdf",
       "origen": "https://www.anahuac.mx/veracruz/deportes/ximena-cruz-solar-va-por-un-lugar-en-la-seleccion-nacional-de-voleibol"
     },
-    "revisado": "2026-11-06"
+    "revisado": "2026-12-21"
   }
 ]
