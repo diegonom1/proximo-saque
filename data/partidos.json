@@ -1,46 +1,6 @@
 {
-  "actualizado": "2026-12-21T21:27:00-06:00",
+  "actualizado": "2026-12-24T12:42:00-06:00",
   "partidos": [
-    {
-      "id": "club-lovb-miami-2026-12-22",
-      "tipo": "club",
-      "clubId": "lovb-miami",
-      "torneoId": null,
-      "ligaId": "lovb-pro-us",
-      "inicio": "2026-12-22T19:00:00-06:00",
-      "zonaSede": "America/Chicago",
-      "horaConfirmada": true,
-      "local": "LOVB Minnesota",
-      "visitante": "LOVB Miami",
-      "nuestro": "visita",
-      "competencia": "LOVB Pro · Temporada Regular",
-      "sede": "Maturi Pavilion",
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://www.lovb.com/news/lovb-pro-announces-202627-schedule",
-      "confianza": "alta",
-      "origen": "ia"
-    },
-    {
-      "id": "club-choruslife-volley-bergamo-2026-12-23",
-      "tipo": "club",
-      "clubId": "choruslife-volley-bergamo",
-      "torneoId": null,
-      "ligaId": "serie-a1-it",
-      "inicio": "2026-12-23T20:00:00+01:00",
-      "zonaSede": "Europe/Rome",
-      "horaConfirmada": true,
-      "local": "Numia Vero Volley Milano",
-      "visitante": "ChorusLife Volley Bergamo",
-      "nuestro": "visita",
-      "competencia": "Coppa Italia A1 · 1a Giornata - Quarti",
-      "sede": "Allianz Cloud - Milano",
-      "convocadas": null,
-      "transmision": [],
-      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
-      "confianza": "alta",
-      "origen": "ia"
-    },
     {
       "id": "club-uyba-2026-12-26",
       "tipo": "club",
@@ -73,11 +33,11 @@
       "local": "ChorusLife Volley Bergamo",
       "visitante": "Laica Cioccolato Uyba",
       "nuestro": "local",
-      "competencia": "Serie A1 femminile · 3a Giornata - Ritorno",
+      "competencia": "LVF A1 Fineco · 3a Giornata - Ritorno",
       "sede": "Choruslife Arena - Bergamo",
       "convocadas": null,
       "transmision": [],
-      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario",
+      "fuente": "https://www.legavolleyfemminile.it/club/choruslife-volley-bergamo/710944/calendario?lang=en",
       "confianza": "alta",
       "origen": "ia"
     },
@@ -635,9 +595,9 @@
       "revisado": "2026-12-07"
     },
     "usmp": {
-      "texto": "La Liga Peruana de Vóley Betsson 2026/27 se encuentra en desarrollo; tras la jornada del 20 de diciembre de 2026, no se han publicado los horarios oficiales de los próximos encuentros para la Universidad San Martín de Porres en el sitio web de la FPV.",
-      "fuente": "https://fpv.org.pe/tag/asociacion-deportiva-universidad-san-martin-de-porres-voleibol",
-      "revisado": "2026-12-21"
+      "texto": "La Liga Peruana de Vóley Betsson 2026-2027 está en curso, habiendo disputado la última jornada reportada el 19 de diciembre de 2026, con el próximo compromiso del club programado para el 2 de enero de 2027.",
+      "fuente": "https://fpv.org.pe/calendar/fecha-8-primera-etapa-25-26",
+      "revisado": "2026-12-24"
     },
     "beijing": {
       "texto": "Temporada 2026-2027 en curso; inició el 7 de noviembre de 2026 y finalizará el 25 de marzo de 2027.",
@@ -645,9 +605,9 @@
       "revisado": "2026-11-26"
     },
     "sesi-bauru": {
-      "texto": "La Superliga Femenina 2026/2027 se encuentra en desarrollo, con partidos disputados hasta mediados de diciembre de 2026.",
-      "fuente": "https://cbv.com.br/noticias/volei-de-quadra/2026-12-07/classicos-nacionais-movimentam-a-oitava-rodada-da-superliga-feminina",
-      "revisado": "2026-12-21"
+      "texto": "La temporada 2026/2027 está en curso; la novena jornada se disputó el 22 de diciembre de 2026.",
+      "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
+      "revisado": "2026-12-24"
     },
     "tigres-uanl": {
       "texto": "La información disponible en fuentes oficiales de voleibol de sala (Volleybox) solo muestra resultados históricos de partidos ya disputados de la temporada 2026/27. No existe un calendario oficial de encuentros futuros programados en el rango solicitado.",
@@ -665,14 +625,14 @@
       "revisado": "2026-11-23"
     },
     "mackenzie": {
-      "texto": "La temporada de la Superliga Feminina 26/27 está en curso; el último partido oficial registrado para Batavo Mackenzie fue el 15 de diciembre de 2026 (Rodada 10). No se encontraron partidos programados en las fuentes consultadas para el periodo del 21 de diciembre de 2026 al 4 de febrero de 2027.",
+      "texto": "La Superliga Femenina 26/27 se encuentra en desarrollo; tras la conclusión de la 11ª jornada (diciembre de 2026), no se registran partidos oficiales programados para el club entre el 24 y el 28 de diciembre de 2026.",
       "fuente": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
-      "revisado": "2026-12-21"
+      "revisado": "2026-12-24"
     },
     "tijuca-tenis-clube": {
-      "texto": "La temporada de la Superliga B 2026/27 está activa, pero no se han publicado fechas u horas confirmadas para los encuentros del Tijuca Tênis Clube en los calendarios oficiales o fuentes de resultados disponibles para el periodo solicitado.",
+      "texto": "No se encontraron partidos programados para el Tijuca Tênis Clube en el rango solicitado (2026-12-24 al 2026-12-28) en los calendarios de Volleybox. Los partidos listados en Volleybox para la Superliga B no cuentan con fechas específicas asignadas para estas jornadas.",
       "fuente": "https://women.volleybox.net/es/women-brazilian-superliga-b-2026-27-g522",
-      "revisado": "2026-12-21"
+      "revisado": "2026-12-24"
     },
     "ok-formis": {
       "texto": "Liga en curso",
@@ -680,9 +640,9 @@
       "revisado": "2026-12-21"
     },
     "gigantes-aguascalientes": {
-      "texto": "La temporada 2026 de la Liga de Voleibol Profesional de México (LVP MX) concluyó en abril de 2026 y no se ha anunciado el inicio de la temporada 2027.",
+      "texto": "La temporada 2025/2026 de la Liga de Voleibol Profesional de México concluyó en abril de 2026. No hay actividad programada para las fechas solicitadas.",
       "fuente": "https://women.volleybox.net/pt/women-lvpmx-2025-26-g473",
-      "revisado": "2026-12-21"
+      "revisado": "2026-12-24"
     }
   }
 }
